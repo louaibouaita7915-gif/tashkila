@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>تشكيلة بيس الذكية</title>
+<title>تشكيلة بيس و FC موبايل الذكية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ h1,h2,h3,.display{font-family:"Changa","Tajawal",sans-serif}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 18px;max-width:760px}
 .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
 .step b{display:flex;align-items:center;gap:8px;font-size:.98rem}
-.step b span{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;background:#ffd23e;color:#152a12;font-family:"Changa";font-weight:800}
+.step b>span:first-child{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;background:#ffd23e;color:#152a12;font-family:"Changa";font-weight:800}
 .step small{display:block;color:#a9c2da;margin-top:5px;line-height:1.55;font-weight:500}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{border:0;border-radius:14px;padding:12px 20px;font-weight:900;font-size:1rem;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:transform .15s,filter .15s;text-decoration:none}
@@ -66,7 +66,7 @@ h1,h2,h3,.display{font-family:"Changa","Tajawal",sans-serif}
 .tab small{display:block;font-size:.74rem;font-weight:700;opacity:.85}
 main.wrap{padding:18px 14px 8px}
 @media(max-width:640px){
-  .steps{gap:7px}.step{padding:10px}.step b{font-size:.86rem;gap:6px}.step b span{width:22px;height:22px;flex-basis:22px}
+  .steps{gap:7px}.step{padding:10px}.step b{font-size:.86rem;gap:6px}.step b>span:first-child{width:22px;height:22px;flex-basis:22px}
   .step small{font-size:.76rem;line-height:1.5}
   .counters{width:100%;margin-inline-start:0;gap:26px;padding-top:4px}
   .hero-actions .btn{flex:1}
@@ -219,41 +219,76 @@ textarea.bulk:focus{outline:2px solid var(--blue2);outline-offset:1px}
 .status .btn{margin-top:10px}
 .toast{position:fixed;inset-inline:14px;bottom:calc(14px + var(--bottom));z-index:80;background:#0b2c52;color:#fff;border-radius:14px;padding:14px 18px;font-weight:900;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
 .toast.show{opacity:1;transform:none}
+/* ---------- mode toggle PES / FC Mobile ---------- */
+.mode-toggle{display:flex;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px;max-width:460px;margin-bottom:16px}
+.mode-toggle button{flex:1;border:0;background:transparent;color:#c9dcee;border-radius:999px;padding:11px 8px;font-weight:900;font-size:1rem;min-height:48px}
+.mode-toggle button[aria-pressed="true"]{background:linear-gradient(180deg,#ffd94d,#f2b90d);color:#231a02;box-shadow:0 6px 16px rgba(242,185,13,.35)}
+body[data-mode="fc"] .hero{background:
+  radial-gradient(700px 300px at 85% -60px, rgba(0,230,180,.4), transparent 60%),
+  radial-gradient(500px 260px at 8% 110%, rgba(0,162,255,.35), transparent 60%),
+  linear-gradient(160deg,#06231c,#04150f 62%,#020d09)}
+body[data-mode="fc"] .hero h1 .hl{color:#2ee6a8}
+body[data-mode="fc"] .tab[aria-selected="true"]{background:linear-gradient(180deg,#0bbf8a,#07875f);box-shadow:0 6px 16px rgba(11,191,138,.3)}
+body[data-mode="fc"] .btn-blue{background:linear-gradient(180deg,#0bbf8a,#07875f);box-shadow:0 8px 20px rgba(11,191,138,.3)}
+.chem-badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:"Changa";font-weight:800;font-size:.95rem;color:#fff;border:2px solid rgba(255,255,255,.85)}
+.chem-3{background:#159947}.chem-2{background:#7fb069}.chem-1{background:#e8a812}.chem-0{background:#c0392b}
+.chip .chem-badge{position:absolute;top:-7px;inset-inline-end:2px;width:24px;height:24px;font-size:.78rem;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.link-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-weight:700;line-height:1.55}
+.link-dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%}
+.link-dot.strong{background:#159947}.link-dot.mid{background:#e8a812}.link-dot.weak{background:#c0392b}
+.link-row .who{direction:ltr;font-weight:900}
+.link-row small{color:var(--muted);font-weight:700}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.slider-row b{font-weight:900}.slider-row .val{font-family:"Changa";font-size:1.25rem;font-weight:800;color:var(--blue)}
+body[data-mode="fc"] .slider-row .val{color:#0a9d72}
+.slider-row small{grid-column:1/-1;color:var(--muted);font-weight:600;line-height:1.6}
+.slider-track{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.slider-track i{display:block;height:100%;background:linear-gradient(90deg,#00a2ff,#2ee6a8);border-radius:99px}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap hero-in">
-    <span class="badge"><i></i> eFootball · PES</span>
-    <h1>تشكيلة بيس <span class="hl">الذكية</span></h1>
-    <p class="lead">فريقك الحالي محمّل جاهز: 11 لاعب (من Vózinha حتى Forlán) والمدرب Antonio Conte، بقوتهم ومراكزهم كما في تصاورك. اضغط «حلّل فريقي» يخرجلك أفضل تشكيلة: كل لاعب وين يلعب، كيفاش يتحرك، واش تحطّلو في التعليمات والتكتيك. وتقدر تزيد لاعبين آخرين بالتصاور ولا باليد. التحليل يستعمل غير اللاعبين لي عندك وزدتهم نتا — حتى لاعب آخر ما يدخل للتشكيلة ولا للدكة.</p>
+    <div class="mode-toggle" role="group" aria-label="اختار اللعبة">
+      <button type="button" id="mode-pes" aria-pressed="true">⚽ بيس · eFootball</button>
+      <button type="button" id="mode-fc" aria-pressed="false">🎮 FC موبايل</button>
+    </div>
+    <span class="badge"><i></i> <span id="hero-badge">eFootball · PES</span></span>
+    <h1 id="hero-title">تشكيلة بيس <span class="hl">الذكية</span></h1>
+    <p class="lead" id="hero-lead">فريقك الحالي محمّل جاهز: 11 لاعب (من Vózinha حتى Forlán) والمدرب Antonio Conte، بقوتهم ومراكزهم كما في تصاورك. اضغط «حلّل فريقي» يخرجلك أفضل تشكيلة: كل لاعب وين يلعب، كيفاش يتحرك، واش تحطّلو في التعليمات والتكتيك. وتقدر تزيد لاعبين آخرين بالتصاور ولا باليد. التحليل يستعمل غير اللاعبين لي عندك وزدتهم نتا — حتى لاعب آخر ما يدخل للتشكيلة ولا للدكة.</p>
     <div class="steps">
-      <div class="step"><b><span>1</span> صوّر وزيد</b><small>ارفع تصاور لاعبينك ومدربينك وزيدّهم باليد ولا من القائمة الجاهزة.</small></div>
-      <div class="step"><b><span>2</span> حلّل</b><small>المحلل يقارن كل الخطط والمدربين ويختار الأقوى لفريقك.</small></div>
-      <div class="step"><b><span>3</span> طبّق في اللعبة</b><small>الأسهم، التعليمات الفردية وإعدادات التكتيك جاهزين تنسخهم.</small></div>
+      <div class="step"><b><span>1</span> <span id="step1-t">صوّر وزيد</span></b><small id="step1-s">ارفع تصاور لاعبينك ومدربينك وزيدّهم باليد ولا من القائمة الجاهزة.</small></div>
+      <div class="step"><b><span>2</span> <span id="step2-t">حلّل</span></b><small id="step2-s">المحلل يقارن كل الخطط والمدربين ويختار الأقوى لفريقك.</small></div>
+      <div class="step"><b><span>3</span> <span id="step3-t">طبّق في اللعبة</span></b><small id="step3-s">الأسهم، التعليمات الفردية وإعدادات التكتيك جاهزين تنسخهم.</small></div>
     </div>
     <div class="hero-actions">
       <button class="btn btn-gold" id="hero-my" type="button">حلّل فريقي — أفضل تشكيلة</button>
       <button class="btn btn-ghost" id="hero-start" type="button">شوف / عدّل لاعبينّي</button>
       <div class="counters">
         <div class="counter"><b id="count-players">0</b><small>لاعب</small></div>
-        <div class="counter"><b id="count-managers">0</b><small>مدرب</small></div>
-        <div class="counter"><b id="count-avg">—</b><small>معدل القوة</small></div>
+        <div class="counter"><b id="count-managers">0</b><small id="count-managers-label">مدرب</small></div>
+        <div class="counter"><b id="count-avg">—</b><small id="count-avg-label">معدل القوة</small></div>
       </div>
     </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="أقسام الموقع">
+<nav class="tabs" id="pes-tabs" aria-label="أقسام بيس">
   <div class="wrap tabs-in">
     <button class="tab" type="button" data-tab="squad" aria-selected="true">اللاعبين<small>تصاور + إضافة</small></button>
     <button class="tab" type="button" data-tab="managers" aria-selected="false">المدربين<small>خطط وأساليب</small></button>
     <button class="tab" type="button" data-tab="analysis" aria-selected="false">التحليل<small>أفضل تشكيلة</small></button>
   </div>
 </nav>
+<nav class="tabs" id="fc-tabs" aria-label="أقسام FC موبايل" style="display:none">
+  <div class="wrap tabs-in">
+    <button class="tab" type="button" data-fctab="squad" aria-selected="true">اللاعبين<small>تصاور + إضافة</small></button>
+    <button class="tab" type="button" data-fctab="analysis" aria-selected="false">التحليل<small id="fc-tab-analysis-small">أفضل تشكيلة + كيمياء</small></button>
+  </div>
+</nav>
 
-<main class="wrap">
+<main class="wrap" id="pes-main">
 
 <!-- ================= SQUAD ================= -->
 <section class="panel on" id="panel-squad">
@@ -392,7 +427,116 @@ textarea.bulk:focus{outline:2px solid var(--blue2);outline-offset:1px}
 </section>
 
 </main>
-<footer>الطاقات في القائمة الجاهزة تقريبية وتقدر تعدّل أي لاعب باش يولي كما بطاقتك. نزّل نسخة من فريقك من قسم اللاعبين باش ما تضيعش خدمتك.</footer>
+<!-- ================= FC MOBILE ================= -->
+<main class="wrap" id="fc-main" style="display:none">
+<section class="panel on" id="fc-panel-squad">
+  <div class="squad-progress" id="fc-progress">
+    <div class="sp-top"><span id="fc-sp-text">عندك 0 لاعب في FC</span><span id="fc-sp-need">لازمك 11 لاعب باش يخرج التحليل</span></div>
+    <div class="sp-bar"><i id="fc-sp-fill" style="width:0%"></i></div>
+  </div>
+  <div class="card">
+    <h2>تصاور لاعبينك في FC موبايل</h2>
+    <p class="sub">ارفع سكرين شوت بطاقات لاعبينك واضغط «اقرا الأسماء من التصاور وزيدّهم». الموقع يقرا الاسم في كل تصويرة ويقولك تصويرة بتصويرة شكون تزاد. فريق FC يبدا فارغ: غير اللاعبين لي تزيدّهم نتا يدخلوا للتشكيلة والدكة.</p>
+    <div class="drop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6l1.4-2.4h4.2L15.5 6"/></svg>
+      <p>اختار التصاور من تلفونك</p>
+      <small>تقدر ترفع بزاف تصاور مرة وحدة: بطاقة لاعب، تشكيلتك، ولا قائمة لاعبينك.</small>
+      <label class="btn btn-blue" for="fc-shots-input" style="cursor:pointer">رفع التصاور</label>
+      <input class="hidden-input" id="fc-shots-input" type="file" accept="image/*" multiple>
+    </div>
+    <div class="shots" id="fc-shots"></div>
+    <div class="form-actions" id="fc-ocr-actions" style="display:none">
+      <button class="btn btn-gold" id="fc-ocr-btn" type="button">اقرا الأسماء من التصاور وزيدّهم</button>
+    </div>
+    <div class="status" id="fc-ocr-status" role="status"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2 id="fc-form-title">زيد لاعب FC باليد</h2>
+      <p class="sub">عمّر المعلومات كما راهي في بطاقتو: OVR، الطاقات الستة، Skill Moves والقدم الضعيفة، Work Rates، والدوري والبلد والنادي — هذو يخدموا في الكيمياء.</p>
+      <form id="fc-player-form">
+        <div class="field"><label for="fcf-name">اسم اللاعب</label><input id="fcf-name" required placeholder="مثال: Mohamed Salah" dir="ltr" style="text-align:right"></div>
+        <div class="row">
+          <div class="field"><label for="fcf-pos">المركز</label><select id="fcf-pos"></select></div>
+          <div class="field"><label for="fcf-ovr">OVR</label><input id="fcf-ovr" type="number" min="50" max="130" value="105" required></div>
+        </div>
+        <div class="stats-grid" id="fcf-stats"></div>
+        <div class="row" style="margin-top:10px">
+          <div class="field"><label for="fcf-skill">Skill Moves ★</label><select id="fcf-skill"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
+          <div class="field"><label for="fcf-weak">القدم الضعيفة ★</label><select id="fcf-weak"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="fcf-wra">Work Rate هجوم</label><select id="fcf-wra"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="fcf-wrd">Work Rate دفاع</label><select id="fcf-wrd"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="fcf-league">الدوري</label><input id="fcf-league" list="fc-leagues" placeholder="Premier League" dir="ltr" style="text-align:right"></div>
+          <div class="field"><label for="fcf-nation">البلد</label><input id="fcf-nation" list="fc-nations" placeholder="Egypt" dir="ltr" style="text-align:right"></div>
+        </div>
+        <div class="field"><label for="fcf-club">النادي</label><input id="fcf-club" list="fc-clubs" placeholder="Liverpool" dir="ltr" style="text-align:right"></div>
+        <datalist id="fc-leagues"></datalist><datalist id="fc-nations"></datalist><datalist id="fc-clubs"></datalist>
+        <div class="form-actions">
+          <button class="btn btn-blue" type="submit" id="fcf-submit">زيد اللاعب</button>
+          <button class="btn btn-soft" type="button" id="fcf-cancel" style="display:none">إلغاء التعديل</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>نجوم FC موبايل — قائمة للاختيار برك</h2>
+      <p class="sub">حتى واحد فيهم ما راهو في فريقك ولا في التحليل حتى تضغط «+ زيد» على لاعب عندك بالصح. الـOVR والطاقات تقريبية، عدّلها بعد ما تزيدّو باش تولي كما بطاقتك.</p>
+      <div class="searchbox">
+        <input id="fc-db-search" type="search" placeholder="حوّس على لاعب… مثال: Mahrez" aria-label="بحث في نجوم FC">
+        <select id="fc-db-pos" aria-label="تصفية حسب المركز"></select>
+      </div>
+      <div class="db-list" id="fc-db-list"></div>
+    </div>
+  </div>
+
+  <div class="card" id="fc-bulk-card" style="margin-top:16px">
+    <h2>زيد لاعبينك كاملين مرة وحدة</h2>
+    <p class="sub">اكتب ولا الصق أسماء لاعبينك في FC — اسم في كل سطر — ويتزادوا كاملين مرة وحدة. يقبل اللقب برك، مثال: Salah, Mahrez, Mbappé.</p>
+    <textarea class="bulk" id="fc-bulk-names" dir="ltr" style="text-align:right" placeholder="Mohamed Salah&#10;Riyad Mahrez&#10;Kylian Mbappé&#10;Virgil van Dijk&#10;Thibaut Courtois"></textarea>
+    <div class="form-actions"><button class="btn btn-gold" id="fc-bulk-btn" type="button">زيدّهم كاملين</button></div>
+    <div class="status" id="fc-bulk-status" role="status"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>لاعبينّي في FC <span id="fc-my-count" style="color:var(--muted);font-size:1rem"></span></h2>
+    <p class="sub">هذو برك لي يدخلوا في التحليل والدكة. الدوري والبلد والنادي يبانوا تحت كل لاعب خاطر بيهم تتحسب الكيمياء.</p>
+    <div class="squad-tools">
+      <div class="searchbox">
+        <input id="fc-my-search" type="search" placeholder="حوّس في لاعبينّي…" aria-label="بحث في لاعبين FC">
+        <select id="fc-my-pos" aria-label="تصفية حسب المركز"></select>
+      </div>
+      <button class="btn btn-soft btn-sm" id="fc-clear-btn" type="button">امسح فريق FC وابدأ من الصفر</button>
+      <button class="btn btn-soft btn-sm" id="fc-export-btn" type="button">نزّل نسخة من فريق FC</button>
+      <label class="btn btn-soft btn-sm" for="fc-import-input" style="cursor:pointer">استرجع نسخة</label>
+      <input class="hidden-input" id="fc-import-input" type="file" accept="application/json,.json">
+    </div>
+    <div id="fc-my-players"></div>
+    <div class="form-actions">
+      <button class="btn btn-gold" id="fc-goto-analysis" type="button">حلّل واخرج أفضل تشكيلة FC ←</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="fc-panel-analysis">
+  <div class="card">
+    <h2>تحليل FC موبايل الذكي</h2>
+    <p class="sub">المحلل يجرّب كل خطط FC مع لاعبينك برك، يحسب كل لاعب في كل مركز (OVR، الطاقات المناسبة، Work Rates) وزيد الكيمياء بين الجيران (نفس الدوري / البلد / النادي)، ويخرّج أقوى تشكيلة مع التحركات والتعليمات والتكتيك.</p>
+    <div class="analyze-bar">
+      <button class="btn btn-gold" id="fc-analyze-btn" type="button">حلّل واخرج أفضل تشكيلة</button>
+      <button class="btn btn-soft" id="fc-copy-btn" type="button" style="display:none">انسخ ملخص التشكيلة</button>
+    </div>
+    <div class="status" id="fc-analyze-status" role="status"></div>
+  </div>
+  <div id="fc-results"></div>
+</section>
+</main>
+
+<footer id="site-footer">الطاقات في القائمة الجاهزة تقريبية وتقدر تعدّل أي لاعب باش يولي كما بطاقتك. نزّل نسخة من فريقك من قسم اللاعبين باش ما تضيعش خدمتك.</footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
@@ -572,12 +716,12 @@ function profsText(m){
 
 /* ================= tabs ================= */
 function showTab(name){
-  document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.tab===name?"true":"false");});
+  document.querySelectorAll("#pes-tabs .tab[data-tab]").forEach(function(t){t.setAttribute("aria-selected",t.dataset.tab===name?"true":"false");});
   ["squad","managers","analysis"].forEach(function(n){$("panel-"+n).classList.toggle("on",n===name);});
-  window.scrollTo({top:document.querySelector(".tabs").offsetTop,behavior:"smooth"});
+  window.scrollTo({top:document.getElementById("pes-tabs").offsetTop,behavior:"smooth"});
 }
-document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab);});});
-$("hero-start").addEventListener("click",function(){showTab("squad");});
+document.querySelectorAll("#pes-tabs .tab[data-tab]").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab);});});
+$("hero-start").addEventListener("click",function(){if(window.__mode==="fc")showFcTab("squad");else showTab("squad");});
 $("goto-managers").addEventListener("click",function(){showTab("managers");});
 $("goto-analysis").addEventListener("click",function(){showTab("analysis");});
 
@@ -609,6 +753,7 @@ $("pf-pos").addEventListener("change",function(){
 
 /* ================= counters / render ================= */
 function updateCounters(){
+  if(window.__mode==="fc"){updateFcCounters();return;}
   $("count-players").textContent=state.players.length;
   $("count-managers").textContent=state.managers.length;
   $("count-avg").textContent=state.players.length?Math.round(avg(state.players.map(function(p){return p.rating;}))):"—";
@@ -1194,6 +1339,7 @@ $("clear-btn").addEventListener("click",function(){
   toast("تمسح الكل — ابدأ من الصفر، ولا اضغط «حمّل فريقي» ترجع فريقك");
 });
 $("hero-my").addEventListener("click",function(){
+  if(window.__mode==="fc"){showFcTab("analysis");fcAnalyze();return;}
   loadMySquad();showTab("analysis");analyze();
 });
 /* ما كاش تشكيلة مثال: التحليل يخدم غير باللاعبين لي زدتهم نتا */
@@ -1624,6 +1770,839 @@ $("copy-btn").addEventListener("click",function(){
   }else toast("النسخ ما يخدمش في المتصفح هذا");
 });
 
+/* ================= FC MOBILE ================= */
+var FC_POS=["GK","LB","CB","RB","LWB","RWB","CDM","CM","CAM","LM","RM","LW","RW","ST"];
+var FC_POS_AR={GK:"حارس",LB:"ظهير أيسر",CB:"قلب دفاع",RB:"ظهير أيمن",LWB:"جناح دفاعي أيسر",RWB:"جناح دفاعي أيمن",CDM:"وسط دفاعي",CM:"وسط",CAM:"وسط هجومي",LM:"وسط أيسر",RM:"وسط أيمن",LW:"جناح أيسر",RW:"جناح أيمن",ST:"مهاجم"};
+var FC_GROUP={GK:"الحراسة",LB:"الدفاع",CB:"الدفاع",RB:"الدفاع",LWB:"الدفاع",RWB:"الدفاع",CDM:"الوسط",CM:"الوسط",CAM:"الوسط",LM:"الوسط",RM:"الوسط",LW:"الهجوم",RW:"الهجوم",ST:"الهجوم"};
+var FC_STATS=[["pace","السرعة PAC"],["shooting","التسديد SHO"],["passing","التمرير PAS"],["dribbling","المراوغة DRI"],["defending","الدفاع DEF"],["physical","القوة PHY"]];
+/* name,pos,ovr,pace,sho,pas,dri,def,phy,skill,weak,wrAtk,wrDef,league,nation,club — تقريبية */
+var FC_DB=[
+["Kylian Mbappé","ST",114,122,116,102,120,42,96,5,4,"High","Low","LaLiga","France","Real Madrid"],
+["Erling Haaland","ST",113,112,120,84,98,52,118,3,3,"High","Low","Premier League","Norway","Manchester City"],
+["Mohamed Salah","RW",113,110,112,106,116,54,94,4,3,"High","Medium","Premier League","Egypt","Liverpool"],
+["Vinícius Júnior","LW",112,120,104,100,118,40,86,5,4,"High","Low","LaLiga","Brazil","Real Madrid"],
+["Lamine Yamal","RW",112,114,100,108,120,38,78,5,3,"High","Low","LaLiga","Spain","FC Barcelona"],
+["Jude Bellingham","CAM",112,104,108,106,112,96,110,4,4,"High","High","LaLiga","England","Real Madrid"],
+["Rodri","CDM",111,84,92,112,102,108,112,3,4,"Medium","High","Premier League","Spain","Manchester City"],
+["Virgil van Dijk","CB",111,98,76,96,86,114,116,2,3,"Medium","High","Premier League","Netherlands","Liverpool"],
+["Thibaut Courtois","GK",111,62,40,84,66,114,108,1,3,"Low","High","LaLiga","Belgium","Real Madrid"],
+["Kevin De Bruyne","CAM",110,90,106,120,110,76,94,4,5,"Medium","Medium","Serie A","Belgium","Napoli"],
+["Harry Kane","ST",111,86,116,108,104,58,106,3,5,"High","Medium","Bundesliga","England","Bayern Munich"],
+["Lionel Messi","RW",112,106,110,116,122,40,80,5,4,"Low","Low","MLS","Argentina","Inter Miami"],
+["Cristiano Ronaldo","ST",111,108,116,92,108,42,104,5,4,"High","Low","Saudi Pro League","Portugal","Al Nassr"],
+["Raphinha","LW",111,114,106,104,112,66,90,4,3,"High","High","LaLiga","Brazil","FC Barcelona"],
+["Ousmane Dembélé","RW",111,118,102,104,116,48,82,5,5,"High","Medium","Ligue 1","France","Paris Saint-Germain"],
+["Achraf Hakimi","RB",110,120,88,100,104,98,96,4,3,"High","High","Ligue 1","Morocco","Paris Saint-Germain"],
+["Gianluigi Donnarumma","GK",110,60,38,80,64,112,110,1,3,"Low","High","Premier League","Italy","Manchester City"],
+["Alisson Becker","GK",110,66,40,98,72,110,106,1,3,"Low","High","Premier League","Brazil","Liverpool"],
+["Bukayo Saka","RW",109,110,102,102,112,62,90,4,3,"High","High","Premier League","England","Arsenal"],
+["Cole Palmer","CAM",109,100,106,108,112,54,86,4,3,"Medium","Medium","Premier League","England","Chelsea"],
+["Pedri","CM",109,98,90,112,116,86,82,4,4,"Medium","High","LaLiga","Spain","FC Barcelona"],
+["Federico Valverde","CM",110,110,100,106,104,100,108,3,4,"High","High","LaLiga","Uruguay","Real Madrid"],
+["Jamal Musiala","CAM",110,108,100,102,118,58,80,5,4,"High","Medium","Bundesliga","Germany","Bayern Munich"],
+["Florian Wirtz","CAM",110,104,100,110,114,60,82,4,4,"High","Medium","Premier League","Germany","Liverpool"],
+["Victor Osimhen","ST",109,114,108,86,100,58,112,3,3,"High","Medium","Super Lig","Nigeria","Galatasaray"],
+["Neymar Jr","LW",109,108,102,108,120,42,78,5,5,"High","Low","Brasileirão","Brazil","Santos"],
+["Lautaro Martínez","ST",110,106,110,96,106,64,102,4,4,"High","High","Serie A","Argentina","Inter"],
+["Robert Lewandowski","ST",109,92,114,96,104,52,104,4,4,"High","Medium","LaLiga","Poland","FC Barcelona"],
+["Son Heung-min","LW",109,112,110,100,110,54,90,4,5,"High","Medium","MLS","South Korea","LAFC"],
+["Khvicha Kvaratskhelia","LW",109,110,100,102,116,50,86,5,4,"High","Medium","Ligue 1","Georgia","Paris Saint-Germain"],
+["Martin Ødegaard","CAM",109,100,96,112,112,68,80,4,3,"High","High","Premier League","Norway","Arsenal"],
+["William Saliba","CB",109,100,62,92,84,110,108,2,3,"Medium","High","Premier League","France","Arsenal"],
+["Riyad Mahrez","RW",108,104,102,108,116,48,80,5,3,"High","Low","Saudi Pro League","Algeria","Al Ahli"],
+["Declan Rice","CDM",109,96,90,104,98,106,110,3,4,"Medium","High","Premier League","England","Arsenal"],
+["Alexander Isak","ST",109,110,108,94,106,52,98,4,4,"High","Medium","Premier League","Sweden","Liverpool"],
+["Rafael Leão","LW",108,116,100,98,112,42,94,5,3,"High","Low","Serie A","Portugal","AC Milan"],
+["Bruno Fernandes","CAM",108,92,100,112,104,74,90,4,4,"High","High","Premier League","Portugal","Manchester United"],
+["Bernardo Silva","CM",108,96,94,110,116,80,76,4,3,"High","High","Premier League","Portugal","Manchester City"],
+["Joshua Kimmich","CDM",108,88,92,112,100,100,94,3,4,"Medium","High","Bundesliga","Germany","Bayern Munich"],
+["Alphonso Davies","LB",108,120,84,98,106,94,88,4,3,"High","High","Bundesliga","Canada","Bayern Munich"],
+["Theo Hernández","LB",108,116,92,96,100,98,104,3,3,"High","Medium","Saudi Pro League","France","Al Hilal"],
+["Gabriel Magalhães","CB",108,92,70,88,80,109,112,2,3,"Medium","High","Premier League","Brazil","Arsenal"],
+["Antonio Rüdiger","CB",108,102,66,86,78,109,114,2,3,"Medium","High","LaLiga","Germany","Real Madrid"],
+["Rúben Dias","CB",108,88,60,94,82,110,110,2,3,"Medium","High","Premier League","Portugal","Manchester City"],
+["Marc-André ter Stegen","GK",109,62,38,100,70,108,100,1,3,"Low","High","LaLiga","Germany","FC Barcelona"],
+["Jan Oblak","GK",109,58,36,82,62,109,104,1,3,"Low","High","LaLiga","Slovenia","Atlético Madrid"],
+["Mike Maignan","GK",108,72,40,100,74,106,102,1,3,"Low","High","Serie A","France","AC Milan"],
+["Alexis Mac Allister","CM",108,92,96,108,104,94,92,4,4,"Medium","High","Premier League","Argentina","Liverpool"],
+["Moisés Caicedo","CDM",108,100,82,100,100,107,108,3,3,"Medium","High","Premier League","Ecuador","Chelsea"],
+["Trent Alexander-Arnold","RB",107,96,86,114,100,92,90,3,4,"High","Medium","LaLiga","England","Real Madrid"],
+["Joško Gvardiol","CB",107,102,82,100,98,104,108,3,4,"High","High","Premier League","Croatia","Manchester City"],
+["Alessandro Bastoni","CB",107,90,62,102,88,106,102,2,3,"Medium","High","Serie A","Italy","Inter"],
+["Marquinhos","CB",107,98,70,98,92,106,100,2,3,"Medium","High","Ligue 1","Brazil","Paris Saint-Germain"],
+["Aurélien Tchouaméni","CDM",107,92,86,100,94,104,110,3,3,"Medium","High","LaLiga","France","Real Madrid"],
+["Ismaël Bennacer","CM",105,96,84,104,106,96,88,4,3,"Medium","High","Serie A","Algeria","AC Milan"],
+["Mohamed Amoura","ST",105,114,100,92,104,52,86,4,3,"High","Medium","Bundesliga","Algeria","Wolfsburg"],
+["Rayan Aït-Nouri","LB",105,108,82,98,106,94,86,4,3,"High","Medium","Premier League","Algeria","Manchester City"],
+["Amine Gouiri","ST",104,104,100,98,108,48,88,4,4,"High","Medium","Ligue 1","Algeria","Marseille"],
+["Ramy Bensebaini","CB",104,92,76,94,88,104,104,2,3,"Medium","High","Bundesliga","Algeria","Borussia Dortmund"],
+["Aïssa Mandi","CB",103,90,62,94,86,103,100,2,3,"Medium","High","Ligue 1","Algeria","Lille"],
+["Youcef Atal","RB",103,112,78,94,102,92,84,4,3,"High","Medium","Qatar Stars League","Algeria","Al Sadd"],
+["Houssem Aouar","CAM",104,96,94,104,108,72,84,4,4,"High","Medium","Saudi Pro League","Algeria","Al Ittihad"],
+["Said Benrahma","LW",103,104,96,100,108,52,84,4,3,"High","Low","Saudi Pro League","Algeria","Neom"],
+["Baghdad Bounedjma","RW",103,106,96,98,106,50,82,4,3,"High","Low","Qatar Stars League","Algeria","Al Shamal"],
+["Antoine Griezmann","ST",108,98,106,108,110,76,90,4,4,"High","High","LaLiga","France","Atlético Madrid"],
+["Phil Foden","CAM",108,102,100,106,114,60,76,4,3,"High","Medium","Premier League","England","Manchester City"],
+["Enzo Fernández","CM",107,90,92,108,102,96,94,3,4,"Medium","High","Premier League","Argentina","Chelsea"],
+["Vitinha","CM",108,98,90,110,110,92,82,4,4,"Medium","High","Ligue 1","Portugal","Paris Saint-Germain"],
+["Nicolò Barella","CM",108,104,96,106,108,96,94,4,4,"High","High","Serie A","Italy","Inter"],
+["Hakan Çalhanoğlu","CDM",107,84,100,112,100,94,90,3,4,"Medium","High","Serie A","Türkiye","Inter"],
+["Jérémy Doku","LW",106,114,90,96,116,46,86,5,3,"High","Low","Premier League","Belgium","Manchester City"],
+["Nico Williams","LW",107,118,96,98,110,48,86,4,3,"High","Medium","LaLiga","Spain","Athletic Club"],
+["Rodrygo","RW",107,110,100,100,112,50,84,5,4,"High","Medium","LaLiga","Brazil","Real Madrid"],
+["Julián Álvarez","ST",108,106,106,100,108,68,94,4,4,"High","High","LaLiga","Argentina","Atlético Madrid"],
+["Frenkie de Jong","CM",108,100,86,108,110,94,92,4,4,"Medium","High","LaLiga","Netherlands","FC Barcelona"],
+["Andrew Robertson","LB",106,108,80,106,100,102,100,3,3,"High","High","Premier League","Scotland","Liverpool"],
+["Kyle Walker","RB",105,110,70,94,94,102,104,2,3,"High","High","Premier League","England","Burnley"],
+["Jules Koundé","CB",106,102,64,96,94,104,100,2,3,"Medium","High","LaLiga","France","FC Barcelona"],
+["Éder Militão","CB",106,106,66,90,88,104,104,2,3,"Medium","High","LaLiga","Brazil","Real Madrid"],
+["Gregor Kobel","GK",106,62,36,90,64,106,104,1,3,"Low","High","Bundesliga","Switzerland","Borussia Dortmund"],
+["André Onana","GK",104,72,40,100,72,102,104,1,3,"Low","High","Super Lig","Cameroon","Trabzonspor"]
+];
+var FC_FORMATIONS={
+"4-3-3":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["CDM",50,60],["CM",32,48],["CM",68,48],["LW",15,24],["ST",50,15],["RW",85,24]],
+"4-3-3 (هجومية)":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["CM",50,58],["CM",30,46],["CAM",70,40],["LW",15,24],["ST",50,15],["RW",85,24]],
+"4-2-3-1":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["CDM",36,60],["CDM",64,60],["LM",15,38],["CAM",50,36],["RM",85,38],["ST",50,15]],
+"4-1-2-1-2":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["CDM",50,61],["CM",29,47],["CM",71,47],["CAM",50,32],["ST",36,15],["ST",64,15]],
+"4-2-2-2":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["CDM",36,61],["CDM",64,61],["CAM",32,38],["CAM",68,38],["ST",36,16],["ST",64,16]],
+"4-4-2":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["LM",14,46],["CM",37,52],["CM",63,52],["RM",86,46],["ST",36,16],["ST",64,16]],
+"4-3-1-2":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["CDM",50,61],["CM",30,50],["CM",70,50],["CAM",50,35],["ST",36,20],["ST",64,14]],
+"3-5-2":[["GK",50,93],["CB",24,78],["CB",50,81],["CB",76,78],["LM",11,50],["CDM",36,59],["CM",64,59],["CAM",50,38],["RM",89,50],["ST",36,16],["ST",64,16]],
+"3-4-3":[["GK",50,93],["CB",24,78],["CB",50,81],["CB",76,78],["LM",11,48],["CM",37,54],["CM",63,54],["RM",89,48],["LW",16,22],["ST",50,14],["RW",84,22]],
+"5-3-2":[["GK",50,93],["LWB",10,62],["CB",29,78],["CB",50,81],["CB",71,78],["RWB",90,62],["CDM",50,58],["CM",30,46],["CAM",70,42],["ST",36,16],["ST",64,16]],
+"4-5-1":[["GK",50,93],["LB",14,74],["CB",37,79],["CB",63,79],["RB",86,74],["LM",12,44],["CM",34,52],["CDM",50,58],["CM",66,52],["RM",88,44],["ST",50,15]]
+};
+var fcState={players:[],shots:[],editing:null,last:null,selected:null,showArrows:true,sig:null};
+function fcDbToObj(a){return{id:uid++,name:a[0],pos:a[1],ovr:a[2],pace:a[3],shooting:a[4],passing:a[5],dribbling:a[6],defending:a[7],physical:a[8],skill:a[9],weak:a[10],wrAtk:a[11],wrDef:a[12],league:a[13],nation:a[14],club:a[15]};}
+function fcHas(name){return fcState.players.some(function(p){return p.name.toLowerCase()===name.toLowerCase();});}
+function fcRatClass(r){return r>=110?"elite":r>=107?"great":r>=104?"good":"";}
+function showFcTab(name){
+  document.querySelectorAll("[data-fctab]").forEach(function(t){t.setAttribute("aria-selected",t.dataset.fctab===name?"true":"false");});
+  ["squad","analysis"].forEach(function(n){$("fc-panel-"+n).classList.toggle("on",n===name);});
+  window.scrollTo({top:$("fc-tabs").offsetTop,behavior:"smooth"});
+}
+document.querySelectorAll("[data-fctab]").forEach(function(t){t.addEventListener("click",function(){showFcTab(t.dataset.fctab);});});
+$("fc-goto-analysis").addEventListener("click",function(){showFcTab("analysis");fcAnalyze();});
+function updateFcCounters(){
+  var n=fcState.players.length,ready=n>=11;
+  $("count-players").textContent=n;
+  $("count-managers").textContent=Math.max(0,n-11);
+  $("count-avg").textContent=n?Math.round(avg(fcState.players.map(function(p){return p.ovr;}))):"—";
+  $("fc-my-count").textContent=n?"("+n+" لاعب)":"";
+  $("fc-sp-text").textContent="عندك "+n+" لاعب في FC";
+  $("fc-sp-need").textContent=ready?"جاهز للتحليل ✓":"مازال خاصك "+(11-n)+" لاعب باش توصل 11";
+  $("fc-sp-fill").style.width=Math.min(100,Math.round(n/11*100))+"%";
+  $("fc-progress").classList.toggle("ready",ready);
+  $("fc-tab-analysis-small").textContent=ready?"جاهز ✓ — أفضل تشكيلة + كيمياء":n+"/11 لاعب";
+}
+fillSelect($("fcf-pos"),FC_POS.map(function(p){return[p,p+" — "+FC_POS_AR[p]];}));
+fillSelect($("fc-db-pos"),FC_POS,"كل المراكز");
+fillSelect($("fc-my-pos"),FC_POS,"كل المراكز");
+$("fcf-stats").innerHTML=FC_STATS.map(function(s){
+  return '<div class="stat-in"><label for="fcf-'+s[0]+'">'+s[1]+'</label><input id="fcf-'+s[0]+'" type="number" min="30" max="140" value="95"></div>';
+}).join("");
+["fc-leagues","fc-nations","fc-clubs"].forEach(function(id,i){
+  var seen={},vals=[];
+  FC_DB.forEach(function(a){var v=a[13+i];if(v&&!seen[v]){seen[v]=1;vals.push(v);}});
+  $(id).innerHTML=vals.sort().map(function(v){return'<option value="'+esc(v)+'">';}).join("");
+});
+var FC_STAT_DEFAULTS={GK:{pace:60,shooting:40,passing:85,dribbling:65,defending:105,physical:100},
+CB:{pace:88,shooting:62,passing:88,dribbling:82,defending:104,physical:106},
+ST:{pace:106,shooting:106,passing:92,dribbling:104,defending:52,physical:98}};
+$("fcf-pos").addEventListener("change",function(){
+  if(fcState.editing)return;
+  var p=this.value,d=FC_STAT_DEFAULTS[p]||(FC_GROUP[p]==="الدفاع"?FC_STAT_DEFAULTS.CB:FC_GROUP[p]==="الهجوم"?FC_STAT_DEFAULTS.ST:{pace:98,shooting:90,passing:102,dribbling:102,defending:88,physical:94});
+  FC_STATS.forEach(function(s){$("fcf-"+s[0]).value=d[s[0]];});
+});
+function fcSignature(){return fcState.players.map(function(p){return p.id+":"+p.name+":"+p.pos+":"+p.ovr+":"+p.league+":"+p.nation+":"+p.club;}).join("|");}
+function fcInvalidate(){
+  if(!fcState.last||fcState.sig===fcSignature())return;
+  fcState.last=null;fcState.sig=null;fcState.selected=null;
+  $("fc-results").innerHTML="";$("fc-copy-btn").style.display="none";
+  setStatus("fc-analyze-status","تبدّل فريق FC تاعك — اضغط «حلّل» باش تخرج التشكيلة والدكة باللاعبين لي عندك دابا برك.","info");
+}
+function fcRefresh(){updateFcCounters();fcRenderDb();fcRenderMy();fcInvalidate();}
+function fcRenderDb(){
+  var q=$("fc-db-search").value.trim().toLowerCase(),pos=$("fc-db-pos").value;
+  var list=FC_DB.filter(function(a){return(!pos||a[1]===pos)&&(!q||a[0].toLowerCase().indexOf(q)>-1);});
+  var keep=$("fc-db-list").scrollTop;
+  $("fc-db-list").innerHTML=list.length?list.map(function(a){
+    var added=fcHas(a[0]);
+    return '<button type="button" class="db-item'+(added?" added":"")+'" data-fc-db="'+esc(a[0])+'" '+(added?"disabled":"")+'>'+
+      '<span class="rat '+fcRatClass(a[2])+'">'+a[2]+'</span><span><span class="nm">'+esc(a[0])+'</span><br><span class="meta"><span class="poschip">'+a[1]+'</span> سرعة '+a[3]+' · <span dir="ltr">'+esc(a[15])+'</span> · <span dir="ltr">'+esc(a[13])+'</span></span></span>'+
+      '<span class="add">'+(added?"في فريقك ✓":"+ زيد")+"</span></button>";
+  }).join(""):'<div class="empty">ما لقينا حتى لاعب بهذا الاسم.</div>';
+  document.querySelectorAll("[data-fc-db]").forEach(function(b){b.addEventListener("click",function(){
+    var a=FC_DB.filter(function(x){return x[0]===b.dataset.fcDb;})[0];
+    if(!a||fcHas(a[0]))return;
+    fcState.players.push(fcDbToObj(a));fcRefresh();
+    toast("تزاد "+a[0]+" لفريق FC — عندك "+fcState.players.length+" لاعب");
+  });});
+  $("fc-db-list").scrollTop=keep;
+}
+function fcCard(p){
+  return '<div class="pcard"><span class="rat '+fcRatClass(p.ovr)+'">'+p.ovr+'</span><div class="body">'+
+    '<div class="nm">'+esc(p.name)+'</div><div class="meta"><span class="poschip">'+p.pos+'</span> '+FC_POS_AR[p.pos]+
+    ' · <span dir="ltr">'+esc(p.club||"—")+'</span> · <span dir="ltr">'+esc(p.league||"—")+'</span> · <span dir="ltr">'+esc(p.nation||"—")+'</span></div>'+
+    '<div class="mini"><span>PAC <b>'+p.pace+'</b></span><span>SHO <b>'+p.shooting+'</b></span><span>PAS <b>'+p.passing+'</b></span><span>DRI <b>'+p.dribbling+'</b></span><span>DEF <b>'+p.defending+'</b></span><span>PHY <b>'+p.physical+'</b></span>'+
+    '<span>مهارة <b>'+p.skill+'★</b></span><span>قدم ضعيفة <b>'+p.weak+'★</b></span><span>WR <b dir="ltr">'+esc(p.wrAtk)+'/'+esc(p.wrDef)+'</b></span></div></div>'+
+    '<div class="icon-btns"><button type="button" data-fc-edit="'+p.id+'">عدّل</button><button type="button" class="del" data-fc-del="'+p.id+'">احذف</button></div></div>';
+}
+function fcRenderMy(){
+  var q=$("fc-my-search").value.trim().toLowerCase(),pos=$("fc-my-pos").value;
+  var list=fcState.players.filter(function(p){return(!pos||p.pos===pos)&&(!q||p.name.toLowerCase().indexOf(q)>-1);});
+  if(!fcState.players.length){
+    $("fc-my-players").innerHTML='<div class="empty">مازال ما زدت حتى لاعب في FC.<br>ارفع تصاور لاعبينك، اكتب أسماءهم كاملين مرة وحدة، زيدّهم باليد، ولا اختار من قائمة النجوم الفوق.</div>';
+    return;
+  }
+  if(!list.length){$("fc-my-players").innerHTML='<div class="empty">ما كاش لاعب يطابق البحث.</div>';return;}
+  var html="";
+  ["الحراسة","الدفاع","الوسط","الهجوم"].forEach(function(g){
+    var gl=list.filter(function(p){return FC_GROUP[p.pos]===g;}).sort(function(a,b){return b.ovr-a.ovr;});
+    if(!gl.length)return;
+    html+='<div class="group-title">'+g+" ("+gl.length+')</div><div class="players">'+gl.map(fcCard).join("")+"</div>";
+  });
+  $("fc-my-players").innerHTML=html;
+  document.querySelectorAll("[data-fc-del]").forEach(function(b){b.addEventListener("click",function(){
+    fcState.players=fcState.players.filter(function(p){return p.id!=b.dataset.fcDel;});fcRefresh();toast("تحذف اللاعب من فريق FC");
+  });});
+  document.querySelectorAll("[data-fc-edit]").forEach(function(b){b.addEventListener("click",function(){
+    var p=fcState.players.filter(function(x){return x.id==b.dataset.fcEdit;})[0];if(p)fcStartEdit(p);
+  });});
+}
+$("fc-db-search").addEventListener("input",fcRenderDb);
+$("fc-db-pos").addEventListener("change",fcRenderDb);
+$("fc-my-search").addEventListener("input",fcRenderMy);
+$("fc-my-pos").addEventListener("change",fcRenderMy);
+function fcReadForm(){
+  var p={name:$("fcf-name").value.trim(),pos:$("fcf-pos").value,ovr:clamp(+$("fcf-ovr").value||90,50,130),
+    skill:+$("fcf-skill").value,weak:+$("fcf-weak").value,wrAtk:$("fcf-wra").value,wrDef:$("fcf-wrd").value,
+    league:$("fcf-league").value.trim(),nation:$("fcf-nation").value.trim(),club:$("fcf-club").value.trim()};
+  FC_STATS.forEach(function(s){p[s[0]]=clamp(+$("fcf-"+s[0]).value||70,30,140);});
+  return p;
+}
+$("fc-player-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var data=fcReadForm();if(!data.name)return;
+  if(fcState.editing){
+    var p=fcState.players.filter(function(x){return x.id===fcState.editing;})[0];
+    if(p&&fcState.players.some(function(x){return x.id!==p.id&&x.name.toLowerCase()===data.name.toLowerCase();})){toast("كاين لاعب آخر بهذا الاسم في فريق FC");return;}
+    if(p)Object.assign(p,data);
+    fcStopEdit();toast("تعدّل "+data.name);
+  }else{
+    if(fcHas(data.name)){toast("هذا اللاعب راهو في فريق FC من قبل");return;}
+    data.id=uid++;fcState.players.push(data);
+    toast("تزاد "+data.name+" — عندك "+fcState.players.length+" لاعب في FC");
+    $("fcf-name").value="";$("fcf-name").focus();
+  }
+  fcRefresh();
+});
+function fcStartEdit(p){
+  fcState.editing=p.id;
+  $("fc-form-title").textContent="عدّل: "+p.name;
+  $("fcf-submit").textContent="احفظ التعديل";$("fcf-cancel").style.display="";
+  $("fcf-name").value=p.name;$("fcf-pos").value=p.pos;$("fcf-ovr").value=p.ovr;
+  FC_STATS.forEach(function(s){$("fcf-"+s[0]).value=p[s[0]];});
+  $("fcf-skill").value=String(p.skill);$("fcf-weak").value=String(p.weak);
+  $("fcf-wra").value=p.wrAtk;$("fcf-wrd").value=p.wrDef;
+  $("fcf-league").value=p.league||"";$("fcf-nation").value=p.nation||"";$("fcf-club").value=p.club||"";
+  showFcTab("squad");$("fc-player-form").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function fcStopEdit(){fcState.editing=null;$("fc-form-title").textContent="زيد لاعب FC باليد";$("fcf-submit").textContent="زيد اللاعب";$("fcf-cancel").style.display="none";$("fc-player-form").reset();$("fcf-ovr").value=105;}
+$("fcf-cancel").addEventListener("click",fcStopEdit);
+$("fc-clear-btn").addEventListener("click",function(){
+  fcState.players=[];fcState.last=null;fcState.sig=null;$("fc-results").innerHTML="";$("fc-copy-btn").style.display="none";
+  fcRefresh();toast("تمسح فريق FC — ابدأ من الصفر، فريق بيس ما تمسّش");
+});
+$("fc-export-btn").addEventListener("click",function(){
+  if(!fcState.players.length){toast("زيد لاعبين FC قبل ما تنزّل النسخة");return;}
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({game:"fc-mobile",players:fcState.players},null,2)],{type:"application/json"}));
+  a.download="tashkila-fc-team.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("تنزّلت نسخة فريق FC");
+});
+$("fc-import-input").addEventListener("change",function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  f.text().then(function(t){
+    var d=JSON.parse(t);
+    if(!Array.isArray(d.players))throw new Error("bad");
+    var seen={};
+    fcState.players=d.players.filter(function(p){
+      if(!p||typeof p.name!=="string"||!p.name.trim())return false;
+      var k=p.name.trim().toLowerCase();if(seen[k])return false;seen[k]=1;return true;
+    }).map(function(p){
+      var out={id:uid++,name:p.name.trim(),pos:FC_POS.indexOf(p.pos)>-1?p.pos:"CM",
+        ovr:clamp(+p.ovr||90,50,130),skill:clamp(+p.skill||3,1,5),weak:clamp(+p.weak||3,1,5),
+        wrAtk:["High","Medium","Low"].indexOf(p.wrAtk)>-1?p.wrAtk:"Medium",
+        wrDef:["High","Medium","Low"].indexOf(p.wrDef)>-1?p.wrDef:"Medium",
+        league:String(p.league||""),nation:String(p.nation||""),club:String(p.club||"")};
+      FC_STATS.forEach(function(s){out[s[0]]=clamp(+p[s[0]]||80,30,140);});
+      return out;
+    });
+    fcRefresh();toast("استرجعت فريق FC: "+fcState.players.length+" لاعب");
+  }).catch(function(){toast("الملف هذا ما هوش نسخة FC صحيحة");});
+});
+/* ---- FC bulk + OCR ---- */
+var FC_ALIASES={"Vinícius Júnior":["vini","vinicius"],"Neymar Jr":["neymar"],"Son Heung-min":["son"],
+  "Kevin De Bruyne":["debruyne"],"Virgil van Dijk":["vandijk"],"Marc-André ter Stegen":["terstegen"],
+  "Trent Alexander-Arnold":["alexanderarnold"],"Martin Ødegaard":["odegaard"],"Rayan Aït-Nouri":["aitnouri"],
+  "Alexis Mac Allister":["macallister"],"Lamine Yamal":["lamine"],"Kylian Mbappé":["kylian"],
+  "Cristiano Ronaldo":["cristiano","ronaldo"],"Mohamed Amoura":["amoura"],"Baghdad Bounedjma":["bounedjma","bounjah"]};
+var FC_KEYS=buildKeys(FC_DB,FC_ALIASES,3);
+function fcMatch(text){return matchNamesInText(text,FC_KEYS);}
+$("fc-bulk-btn").addEventListener("click",function(){
+  var entries=$("fc-bulk-names").value.split(/[\n,;،]+/).map(function(s){return s.trim();}).filter(Boolean);
+  if(!entries.length){setStatus("fc-bulk-status","اكتب أسماء لاعبينك في FC الأول، اسم في كل سطر.","err");return;}
+  var added=[],already=[],notFound=[];
+  entries.forEach(function(entry){
+    var matches=fcMatch(entry),pick=null;
+    if(matches.length===1)pick=matches[0];
+    else if(matches.length>1){var en=normName(entry).trim();pick=matches.filter(function(n){return normName(n).trim()===en;})[0]||matches[0];}
+    if(!pick){notFound.push(entry);return;}
+    if(fcHas(pick)){already.push(pick);return;}
+    fcState.players.push(fcDbToObj(FC_DB.filter(function(x){return x[0]===pick;})[0]));
+    added.push(pick);
+  });
+  fcRefresh();
+  $("fc-bulk-names").value=notFound.join("\n");
+  var total=fcState.players.length;
+  var msg="تزادوا "+added.length+" لاعب"+(already.length?"، و"+already.length+" كانوا عندك من قبل":"")+". عندك دابا "+total+" لاعب في FC"+(total>=11?" — جاهز للتحليل ✓":", مازال خاصك "+(11-total)+" باش توصل 11.");
+  if(notFound.length)msg+=" ما لقيناش: "+notFound.join("، ")+" — صحّح الاسم ولا زيدّهم باليد (بقاو مكتوبين في الخانة).";
+  var chips=added.length?'<div class="found-chips">'+added.map(function(n){return"<span>"+esc(n)+"</span>";}).join("")+"</div>":"";
+  setStatusHtml("fc-bulk-status",esc(msg)+chips,added.length?"ok":"err");
+  if(added.length)toast("تزادوا "+added.length+" لاعب FC — عندك "+total);
+});
+$("fc-shots-input").addEventListener("change",function(){
+  Array.prototype.forEach.call(this.files,function(f){
+    if(f.type.indexOf("image/")!==0)return;
+    fcState.shots.push({file:f,url:URL.createObjectURL(f)});
+  });
+  this.value="";fcRenderShots();
+  if(fcState.shots.length)toast("ترفعت "+fcState.shots.length+" تصويرة FC");
+});
+function fcRenderShots(){
+  $("fc-shots").innerHTML=fcState.shots.map(function(s,i){
+    return '<div class="shot"><img src="'+s.url+'" alt="تصويرة FC '+(i+1)+'"><button type="button" data-fc-del-shot="'+i+'" aria-label="احذف التصويرة">×</button></div>';
+  }).join("");
+  $("fc-ocr-actions").style.display=fcState.shots.length?"flex":"none";
+  document.querySelectorAll("[data-fc-del-shot]").forEach(function(b){b.addEventListener("click",function(){
+    var s=fcState.shots.splice(+b.dataset.fcDelShot,1)[0];if(s)URL.revokeObjectURL(s.url);fcRenderShots();
+  });});
+}
+function fcMakeUnknown(name,pos,ovr){
+  var d=FC_STAT_DEFAULTS[pos]||(FC_GROUP[pos]==="الدفاع"?FC_STAT_DEFAULTS.CB:FC_GROUP[pos]==="الهجوم"?FC_STAT_DEFAULTS.ST:{pace:98,shooting:90,passing:102,dribbling:102,defending:88,physical:94});
+  var boost=Math.round((ovr-105)*.7);
+  var p={id:uid++,name:name,pos:pos,ovr:ovr,skill:4,weak:4,wrAtk:"Medium",wrDef:"Medium",league:"",nation:"",club:""};
+  FC_STATS.forEach(function(s){p[s[0]]=clamp(d[s[0]]+boost,30,140);});
+  return p;
+}
+function fcParseCard(text){
+  var ovr=null,pos=null;
+  var nums=String(text||"").match(/\b(1[0-2][0-9]|9[0-9])\b/g);
+  if(nums)ovr=+nums[0];
+  var toks=String(text||"").toUpperCase().split(/[^A-Z]+/);
+  for(var i=0;i<toks.length;i++){if(FC_POS.indexOf(toks[i])>-1){pos=toks[i];break;}}
+  return{ovr:ovr,pos:pos};
+}
+$("fc-ocr-btn").addEventListener("click",function(){
+  if(!fcState.shots.length)return;
+  var btn=this;btn.disabled=true;
+  setStatus("fc-ocr-status","راني نقرا تصاور FC… هذي تقدر تاخذ شوية وقت، خليك هنا.","info");
+  function run(){
+    var worker=null,perShot=[],added=[];
+    var ready=Promise.resolve();
+    if(window.Tesseract.createWorker)ready=window.Tesseract.createWorker("eng").then(function(w){worker=w;}).catch(function(){worker=null;});
+    function ocr(blob,psm){
+      var go=function(){return worker?worker.recognize(blob):window.Tesseract.recognize(blob,"eng");};
+      if(worker&&worker.setParameters)return worker.setParameters({tessedit_pageseg_mode:String(psm)}).catch(function(){}).then(go);
+      return go();
+    }
+    function register(text){
+      var names=fcMatch(text);
+      if(!names.length)return null;
+      var n=names[0];
+      if(fcHas(n))return{ok:true,label:n+" — كان عندك من قبل"};
+      fcState.players.push(fcDbToObj(FC_DB.filter(function(x){return x[0]===n;})[0]));
+      added.push(n);
+      return{ok:true,label:n+" — تزاد لفريق FC"};
+    }
+    ready.then(function(){
+      var chain=Promise.resolve();
+      fcState.shots.forEach(function(shot,idx){
+        chain=chain.then(function(){
+          setStatus("fc-ocr-status","راني نقرا التصويرة "+(idx+1)+" من "+fcState.shots.length+"…","info");
+          var titleText="";
+          return renderRegion(shot.file,{x:0,y:0,w:1,h:.22},2000,0,false).then(function(blob){
+            return ocr(blob,6).then(function(res){
+              titleText=(res&&res.data&&res.data.text)||"";
+              return register(titleText);
+            });
+          }).then(function(hit){
+            if(hit)return hit;
+            return renderRegion(shot.file,{x:0,y:0,w:1,h:1},2100,0,false).then(function(blob){
+              return ocr(blob,11).then(function(res){return register((res&&res.data&&res.data.text)||"");});
+            });
+          }).then(function(hit){
+            if(hit)return hit;
+            return renderRegion(shot.file,{x:0,y:0,w:1,h:1},2100,0,true).then(function(blob){
+              return ocr(blob,11).then(function(res){
+                var t=(res&&res.data&&res.data.text)||"";
+                var h=register(t);
+                if(h)return h;
+                var name=cleanTitleName(titleText);
+                if(!name)return{ok:false,label:"ما قدرناش نقراو الاسم — زيدّو باليد ولا اكتب اسمو لتحت"};
+                if(fcHas(name))return{ok:true,label:name+" — كان عندك من قبل"};
+                var card=fcParseCard(t+" "+titleText);
+                var p=fcMakeUnknown(name,card.pos||"CM",card.ovr||105);
+                fcState.players.push(p);added.push(name);
+                return{ok:true,label:name+" — تزاد ("+p.pos+" · OVR "+p.ovr+")، عدّل الدوري والبلد والنادي للكيمياء"};
+              });
+            });
+          }).then(function(result){
+            perShot.push(result||{ok:false,label:"ما تقراتش"});
+            fcRefresh();
+          }).catch(function(){perShot.push({ok:false,label:"صرا مشكل في قراءتها — زيد اللاعب باليد"});});
+        });
+      });
+      return chain;
+    }).then(function(){
+      if(worker&&worker.terminate)worker.terminate();
+      btn.disabled=false;fcRefresh();
+      var read=perShot.filter(function(r){return r.ok;}).length,total=fcState.players.length;
+      var list='<div style="margin-top:10px;display:grid;gap:5px">'+perShot.map(function(r,i){
+        return "<div>"+(r.ok?"✓":"✗")+" تصويرة "+(i+1)+": "+esc(r.label)+"</div>";
+      }).join("")+"</div>";
+      var tail=total>=11?"عندك دابا "+total+" لاعب FC — جاهز للتحليل ✓":"عندك دابا "+total+" من 11، مازال خاصك "+(11-total)+".";
+      var act=total>=11?'<br><button class="btn btn-gold btn-sm" type="button" id="fc-ocr-to-analysis">روح للتحليل — أفضل تشكيلة FC</button>'
+        :'<br><button class="btn btn-soft btn-sm" type="button" id="fc-ocr-to-bulk">اكتب الأسماء الناقصة</button>';
+      setStatusHtml("fc-ocr-status","قرينا "+read+" من "+perShot.length+" تصويرة، تزادوا "+added.length+" لاعب. "+tail+list+act,read?"ok":"err");
+      var b=$("fc-ocr-to-bulk");if(b)b.addEventListener("click",function(){$("fc-bulk-card").scrollIntoView({behavior:"smooth"});$("fc-bulk-names").focus();});
+      var a=$("fc-ocr-to-analysis");if(a)a.addEventListener("click",function(){showFcTab("analysis");fcAnalyze();});
+      if(added.length)toast("تزادوا "+added.length+" لاعب FC — عندك "+total);
+    }).catch(function(){
+      if(worker&&worker.terminate)worker.terminate();
+      btn.disabled=false;
+      setStatus("fc-ocr-status","صرا مشكل في قراءة التصاور. اكتب أسماء لاعبينك لتحت ولا اختارهم من قائمة النجوم.","err");
+    });
+  }
+  if(window.Tesseract){run();return;}
+  var sc=document.createElement("script");
+  sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+  sc.onload=run;
+  sc.onerror=function(){btn.disabled=false;setStatus("fc-ocr-status","ما قدرناش نحمّلو قارئ التصاور (لازم انترنت). اكتب أسماء لاعبينك لتحت ولا زيدّهم من القائمة.","err");};
+  document.head.appendChild(sc);
+});
+/* ---- FC analysis engine ---- */
+var FC_COMPAT={GK:{},CB:{LB:7,RB:7,CDM:9,LWB:9,RWB:9},LB:{LWB:2,CB:7,LM:8,RB:11},RB:{RWB:2,CB:7,RM:8,LB:11},
+LWB:{LB:2,LM:4,CB:8},RWB:{RB:2,RM:4,CB:8},CDM:{CM:3,CB:8,CAM:9},CM:{CDM:3,CAM:4,LM:7,RM:7},
+CAM:{CM:4,ST:7,LM:6,RM:6,LW:7,RW:7},LM:{LW:3,LB:7,LWB:4,CM:7,CAM:7},RM:{RW:3,RB:7,RWB:4,CM:7,CAM:7},
+LW:{LM:3,ST:7,RW:9,CAM:8},RW:{RM:3,ST:7,LW:9,CAM:8},ST:{LW:8,RW:8,CAM:9}};
+function fcPosPenalty(pp,sp){
+  if(pp===sp)return 0;
+  if(sp==="GK"||pp==="GK")return 48;
+  var c=FC_COMPAT[sp]||{};
+  return c[pp]!=null?c[pp]:15;
+}
+var FC_WEIGHTS={GK:{defending:.55,physical:.2,passing:.25},CB:{defending:.55,physical:.25,pace:.2},
+LB:{defending:.35,pace:.3,passing:.2,dribbling:.15},RB:{defending:.35,pace:.3,passing:.2,dribbling:.15},
+LWB:{pace:.3,passing:.25,defending:.2,dribbling:.25},RWB:{pace:.3,passing:.25,defending:.2,dribbling:.25},
+CDM:{defending:.4,passing:.35,physical:.25},CM:{passing:.4,dribbling:.25,defending:.2,pace:.15},
+CAM:{passing:.35,dribbling:.3,shooting:.2,pace:.15},LM:{pace:.3,passing:.3,dribbling:.25,shooting:.15},
+RM:{pace:.3,passing:.3,dribbling:.25,shooting:.15},LW:{pace:.35,dribbling:.3,shooting:.2,passing:.15},
+RW:{pace:.35,dribbling:.3,shooting:.2,passing:.15},ST:{shooting:.45,pace:.25,physical:.15,dribbling:.15}};
+function fcShared(a,b){
+  var out=[];
+  if(a.league&&b.league&&a.league.toLowerCase()===b.league.toLowerCase())out.push("نفس الدوري ("+a.league+")");
+  if(a.nation&&b.nation&&a.nation.toLowerCase()===b.nation.toLowerCase())out.push("نفس البلد ("+a.nation+")");
+  if(a.club&&b.club&&a.club.toLowerCase()===b.club.toLowerCase())out.push("نفس النادي ("+a.club+")");
+  return out;
+}
+function fcSlotScore(p,slotPos,assignedSlots){
+  var w=FC_WEIGHTS[slotPos],fit=0;
+  for(var k in w)fit+=p[k]*w[k];
+  var score=p.ovr*.62+fit*.38-fcPosPenalty(p.pos,slotPos);
+  if(FC_GROUP[slotPos]==="الهجوم"&&p.wrAtk==="High")score+=.8;
+  if(FC_GROUP[slotPos]==="الهجوم"&&p.wrAtk==="Low")score-=.6;
+  if((FC_GROUP[slotPos]==="الدفاع"||slotPos==="CDM")&&p.wrDef==="High")score+=.8;
+  if((FC_GROUP[slotPos]==="الدفاع"||slotPos==="CDM")&&p.wrDef==="Low")score-=.8;
+  if(assignedSlots)assignedSlots.forEach(function(s){
+    if(s.player)score+=fcShared(p,s.player).length*.55;
+  });
+  return score;
+}
+function fcLinks(slots){
+  var links=[];
+  for(var i=0;i<slots.length;i++)for(var j=i+1;j<slots.length;j++){
+    var a=slots[i],b=slots[j];
+    var dx=a.x-b.x,dy=(a.y-b.y)*1.15;
+    if(Math.sqrt(dx*dx+dy*dy)<=34)links.push([i,j]);
+  }
+  return links;
+}
+function fcChemistry(slots){
+  var links=fcLinks(slots),per=slots.map(function(){return{linkPts:0,linkCount:0,shared:0};});
+  var linkInfo=links.map(function(l){
+    var a=slots[l[0]].player,b=slots[l[1]].player,shared=fcShared(a,b);
+    [l[0],l[1]].forEach(function(idx){per[idx].linkCount++;per[idx].shared+=shared.length;});
+    return{a:l[0],b:l[1],shared:shared,strength:shared.length>=2?"strong":shared.length===1?"mid":"weak"};
+  });
+  var total=0;
+  slots.forEach(function(s,i){
+    var posPt=s.player.pos===s.pos?1:(fcPosPenalty(s.player.pos,s.pos)<=4?.5:0);
+    var ratio=per[i].linkCount?per[i].shared/(per[i].linkCount*2):0;
+    var chem=Math.round(clamp(posPt+ratio*2,0,3));
+    s.chem=chem;total+=chem;
+  });
+  return{total:total,max:33,links:linkInfo};
+}
+function fcAssign(formation){
+  var slots=FC_FORMATIONS[formation].map(function(s,i){return{pos:s[0],x:s[1],y:s[2],idx:i,player:null,score:0,chem:0};});
+  var pool=fcState.players.slice();
+  while(slots.some(function(s){return!s.player;})&&pool.length){
+    var assigned=slots.filter(function(s){return s.player;});
+    var best=null;
+    slots.forEach(function(slot){
+      if(slot.player)return;
+      var ranked=pool.map(function(p){return{p:p,s:fcSlotScore(p,slot.pos,assigned)};}).sort(function(a,b){return b.s-a.s;});
+      var regret=ranked[0].s-(ranked[1]?ranked[1].s:ranked[0].s-10);
+      if(!best||regret>best.regret)best={slot:slot,p:ranked[0].p,s:ranked[0].s,regret:regret};
+    });
+    best.slot.player=best.p;best.slot.score=best.s;
+    pool=pool.filter(function(p){return p!==best.p;});
+  }
+  var chem=fcChemistry(slots);
+  var natural=slots.filter(function(s){return s.player&&s.player.pos===s.pos;}).length;
+  var total=avg(slots.map(function(s){return s.score;}))+(natural-8)*.3+chem.total*.22;
+  return{formation:formation,slots:slots,total:total,natural:natural,chem:chem,benchPool:pool};
+}
+function fcMovement(slot){
+  var p=slot.player,pos=slot.pos,side=slot.x<50?-1:slot.x>50?1:0;
+  var dx=0,dy=-12,move="",role=FC_POS_AR[pos];
+  switch(pos){
+    case "GK":dy=-3;role="حارس مرمى";move="يبقى قريب من خط المرمى للتصديات، ويخرج غير في الكرات البينية الواضحة. وزّع الكرة قصيرة للأظهرة إذا تمريره مليح ("+p.passing+").";break;
+    case "CB":dy=-6;dx=-side*2;role=p.pace>=100?"قلب دفاع سريع يغطي العمق":"قلب دفاع صلب";
+      move="يراقب المهاجم ويغطي ورا الظهير كي يطلع. سرعتو "+p.pace+" ودفاعو "+p.defending+" — "+(p.pace>=100?"يقدر يلعب بخط دفاع عالي.":"ما تطلّعش خط الدفاع بزاف معاه.");break;
+    case "LB":case "RB":case "LWB":case "RWB":
+      if(p.wrAtk==="High"&&p.pace>=105){dy=-24;dx=side*3;role="ظهير هجومي على الخط";move="يطلع على الخط حتى لآخر الملعب ويعطي العرض والعرضيات، ويرجع بسرعتو ("+p.pace+") كي تضيع الكرة.";}
+      else if(p.wrDef==="High"&&p.wrAtk==="Low"){dy=-7;dx=-side*5;role="ظهير دفاعي";move="يبقى ورا مع قلوب الدفاع ويسكّر جهتو ضد الجناح السريع، ما يطلعش بزاف.";}
+      else{dy=-16;dx=side*2;role="ظهير متوازن";move="يطلع يساند الجناح كي تكون الكرة في جهتو، ويرجع لمكانو كي تضيع. التوازن هذا يحميك من المرتدات.";}
+      break;
+    case "CDM":
+      if(p.wrDef==="High"){dy=-5;role="مرساة قدام الدفاع";move="يبقى قدام قلوب الدفاع، يقطع التمريرات ويغطي تقدم الأظهرة. ما تخليهش يخرج يضغط بعيد.";}
+      else{dy=-11;role="وسط دفاعي يضغط";move="يخرج يضغط على حامل الكرة ويقطع الهجمات بكري، بصح لازم CM يغطي وراه.";}
+      break;
+    case "CM":
+      if(p.wrAtk==="High"&&p.wrDef==="High"){dy=-16;role="وسط من الصندوق للصندوق";move="يروح ويرجع طول الماتش: يساند الدفاع ومن بعد يوصل لمنطقة الخصم للكرات الثانية.";}
+      else{dy=-9;role="وسط رابط ومنظّم";move="يستلم من الدفاع ويوزّع يمين ويسار بتمريره ("+p.passing+")، ويبقى قريب من الكرة باش يتحكم في الإيقاع.";}
+      break;
+    case "CAM":dy=-15;dx=side*4;role="صانع لعب ورا المهاجم";
+      move="يتحرك بين خطوط الخصم، يستلم ويدور ويعطي التمريرة الأخيرة ولا يشوت ("+p.shooting+"). خليه قريب من المهاجم والجناح القوي.";break;
+    case "LM":case "RM":dy=-18;dx=side*3;role="وسط طرف على الخط";
+      move="يبقى على الخط يعطي العرض ويرفع العرضيات، ويرجع يساند الظهير دفاعياً. سرعتو "+p.pace+" هي سلاحو في المرتدات.";break;
+    case "LW":case "RW":
+      if(p.skill>=5){dy=-15;dx=-side*11;role="جناح مهاري يدخل للعمق";move="يقطع للداخل على رجلو القوية، يستعمل Skill Moves ("+p.skill+"★) يعدّي المدافع ويشوت ولا يمرر. الظهير وراه يعطي العرض.";}
+      else{dy=-18;dx=-side*8;role="جناح سريع يضرب ورا الدفاع";move="يجري في الفراغ ورا الظهير بسرعتو ("+p.pace+")، يا يشوت يا يرجّع الكرة للمهاجم في الصندوق.";}
+      break;
+    case "ST":
+      if(p.physical>=108&&p.pace<102){dy=4;role="محطة هجومية";move="يستلم الكرة بظهرو للمرمى، يحفظها بقوتو ("+p.physical+") ويوزّعها للأجنحة، ويكون هدف العرضيات.";}
+      else{dy=-15;dx=side*5;role="مهاجم يضرب ورا الدفاع";move="يبقى على خط آخر مدافع ويضرب في الفراغ ورا الدفاع. العبّلو البينيات وخليه يجري، إنهاؤه "+p.shooting+" يحسم الفرص.";}
+      break;
+  }
+  return{dx:dx,dy:dy,move:move,role:role};
+}
+function fcInstructions(result){
+  var out=[],used={};
+  function pick(slots,tag,cls,text){
+    var sorted=slots.slice().sort(function(a,b){return b._s-a._s;});
+    for(var i=0;i<sorted.length;i++){
+      if(used[sorted[i].player.id])continue;
+      used[sorted[i].player.id]=1;
+      out.push({tag:tag,cls:cls,who:sorted[i].player.name,text:text(sorted[i])});
+      return;
+    }
+  }
+  var S=result.slots;
+  pick(S.filter(function(s){return s.pos==="ST";}).map(function(s){s._s=s.player.pace+s.player.shooting;return s;}),
+    "Get In Behind","gold",function(s){return "يهرب ورا الدفاع دايماً — سرعتو "+s.player.pace+" وإنهاؤه "+s.player.shooting+" يخليوه أخطر واحد في البينيات.";});
+  pick(S.filter(function(s){return s.pos==="LW"||s.pos==="RW"||s.pos==="LM"||s.pos==="RM";}).map(function(s){s._s=s.player.dribbling+s.player.skill*4;return s;}),
+    "Cut Inside","",function(s){return "يدخل للعمق على رجلو القوية ويشوت ولا يصنع، والظهير وراه يبقى على الخط.";});
+  pick(S.filter(function(s){return s.pos==="LW"||s.pos==="RW"||s.pos==="LM"||s.pos==="RM";}).map(function(s){s._s=s.player.pace+s.player.passing;return s;}),
+    "Stay Wide","",function(s){return "يبقى على الخط يفتح الملعب ويرفع العرضيات للمهاجم.";});
+  pick(S.filter(function(s){return s.pos==="CDM"||s.pos==="CM";}).map(function(s){s._s=s.player.defending+(s.player.wrDef==="High"?15:0);return s;}),
+    "Stay Back While Attacking","green",function(s){return "يبقى ورا الكرة قدام الدفاع، يحميك من المرتدات كي الأظهرة تطلع.";});
+  pick(S.filter(function(s){return s.pos==="LB"||s.pos==="RB"||s.pos==="LWB"||s.pos==="RWB";}).map(function(s){s._s=s.player.pace+s.player.passing+(s.player.wrAtk==="High"?15:0);return s;}),
+    "Join The Attack","",function(s){return "يطلع دايماً في الهجوم يعطيك الزيادة والعرض على الطرف.";});
+  pick(S.filter(function(s){return s.pos==="LB"||s.pos==="RB"||s.pos==="LWB"||s.pos==="RWB";}).map(function(s){s._s=s.player.defending+(s.player.wrDef==="High"?15:0);return s;}),
+    "Stay Back While Attacking","red",function(s){return "يبقى ورا ويسكّر جهتو، باش ما تتفتحش ثغرة ورا الظهير الثاني كي يهاجم.";});
+  pick(S.filter(function(s){return s.pos==="CAM"||s.pos==="CM";}).map(function(s){s._s=s.player.passing+s.player.dribbling;return s;}),
+    "Free Roam","gold",function(s){return "يتحرك بحرية بين الخطوط يستلم ويصنع، صعيب يتراقب.";});
+  return out;
+}
+function fcTactics(result){
+  var S=result.slots,by=function(l){return S.filter(function(s){return l.indexOf(s.pos)>-1;});};
+  var attPace=avg(by(["ST","LW","RW","LM","RM"]).map(function(s){return s.player.pace;}));
+  var midPass=avg(by(["CDM","CM","CAM"]).map(function(s){return s.player.passing;}));
+  var defPace=avg(by(["CB","LB","RB","LWB","RWB"]).map(function(s){return s.player.pace;}));
+  var defAvg=avg(by(["CB","LB","RB","LWB","RWB","CDM"]).map(function(s){return s.player.defending;}));
+  var wide=by(["LW","RW","LM","RM","LB","RB"]).length>=4;
+  var depth=defPace>=102?68:defPace>=96?58:46;
+  var width=wide?62:48;
+  var box=attPace>=108?6:5;
+  return[
+    ["Defensive Style — أسلوب الدفاع",defAvg>=104?"High Pressure — ضغط عالي":"Balanced — متوازن",null,
+      defAvg>=104?"دفاعك قوي (معدل "+Math.round(defAvg)+") يقدر يضغط عالي ويقطع الكرة قريب من مرمى الخصم.":"الدفاع المتوازن يحميك من البينيات ورا الظهر، خاصة إذا الخصم سريع."],
+    ["Depth — عمق خط الدفاع",depth,depth,defPace>=102?"مدافعينك سريعين (معدل سرعة "+Math.round(defPace)+")، خط عالي يضغط الخصم في نص ملعبو.":"مدافعينك ماشي الأسرع ("+Math.round(defPace)+")، خط أعمق يحميك من الكرات ورا الظهر."],
+    ["Width — عرض الفريق",width,width,wide?"عندك أطراف قوية، العرض الكبير يفتح الملعب ويعطي مساحة للأجنحة.":"قوتك في الوسط، عرض أضيق يقرّب لاعبينك ويسهّل التمرير القصير."],
+    ["Build Up Play — بناء الهجمة",midPass>=104?"Slow Build Up — بناء هادئ":"Fast Build Up — بناء سريع",null,
+      midPass>=104?"وسطك يمرر مليح ("+Math.round(midPass)+")، ابني بهدوء واستحوذ.":"العب مباشر وسريع للأطراف والمهاجم قبل ما دفاع الخصم يترتب."],
+    ["Chance Creation — صناعة الفرص",wide?"Forward Runs — انطلاقات للأمام":"Direct Passing — تمرير مباشر",null,
+      wide?"الأجنحة والأظهرة ينطلقوا ورا الدفاع، والبينيات تولي سلاحك.":"التمرير المباشر بين الخطوط يوصل الكرة للمهاجم في أسرع وقت."],
+    ["Players In Box — لاعبين في الصندوق",box,box*10,"عدد اللاعبين لي يدخلوا منطقة الجزاء في العرضيات. "+(box>=6?"هجومك سريع وقوي، عمّر الصندوق.":"خلي واحد ورا للكرات الثانية والمرتدة.")],
+    ["Corners / Free Kicks — الركنيات والحرات","3 / 2",30,"ثلاثة في الصندوق في الركنية وواحد على الحافة للكرة الثانية، بلا ما تفرّغ دفاعك."]
+  ];
+}
+function fcSW(result){
+  var S=result.slots,outS=[],outW=[];
+  var by=function(l){return S.filter(function(s){return l.indexOf(s.pos)>-1;});};
+  var att=by(["ST","LW","RW"]),mid=by(["CDM","CM","CAM","LM","RM"]),def=by(["CB","LB","RB","LWB","RWB"]);
+  var attPace=avg(att.map(function(s){return s.player.pace;})),attSho=avg(att.map(function(s){return s.player.shooting;}));
+  var midPass=avg(mid.map(function(s){return s.player.passing;})),defAvg=avg(def.map(function(s){return s.player.defending;}));
+  if(attPace>=110)outS.push("<b>هجوم ناري:</b> معدل سرعة الهجوم "+Math.round(attPace)+"، البينيات والمرتدات سلاحك الأول.");
+  else if(attPace<100)outW.push("<b>هجوم بطيء:</b> معدل السرعة "+Math.round(attPace)+". العب استحواذ وقرّب الخطوط.");
+  if(attSho>=106)outS.push("<b>إنهاء قاتل:</b> معدل تسديد الهجوم "+Math.round(attSho)+"، الفرصة الوحدة تحسم.");
+  else if(attSho<98)outW.push("<b>إنهاء ضعيف:</b> معدل التسديد "+Math.round(attSho)+". اصنع فرص قريبة وما تشوتش من بعيد.");
+  if(midPass>=106)outS.push("<b>وسط يتحكم:</b> معدل تمرير الوسط "+Math.round(midPass)+"، تفرض إيقاعك على الماتش.");
+  else if(midPass<98)outW.push("<b>وسط يضيّع الكرة:</b> التمرير "+Math.round(midPass)+". العب مباشر للأطراف.");
+  if(defAvg>=105)outS.push("<b>دفاع صلب:</b> معدل دفاع الخط الخلفي "+Math.round(defAvg)+"، تقدر تضغط عالي بلا خوف.");
+  else if(defAvg<98)outW.push("<b>دفاع هش:</b> معدل الدفاع "+Math.round(defAvg)+". رجّع Depth وحط Stay Back على ظهير.");
+  if(result.chem.total>=27)outS.push("<b>كيمياء عالية:</b> "+result.chem.total+"/33، الروابط بين لاعبينك قوية والفريق يتحرك ككتلة وحدة.");
+  else if(result.chem.total<18)outW.push("<b>كيمياء ضعيفة:</b> "+result.chem.total+"/33 برك. جيب لاعبين من نفس الدوري ولا البلد بجنب النجوم تاعك تطلع الكيمياء.");
+  var skill5=S.filter(function(s){return s.player.skill>=5;});
+  if(skill5.length)outS.push("<b>مهارات 5 نجوم:</b> "+skill5.map(function(s){return esc(s.player.name);}).join("، ")+" — استعملهم في الواحد ضد واحد على الطرف.");
+  var out=S.filter(function(s){return s.player.pos!==s.pos&&fcPosPenalty(s.player.pos,s.pos)>=7;});
+  if(out.length)outW.push("<b>لاعبين خارج مراكزهم:</b> "+out.map(function(s){return esc(s.player.name)+" يلعب "+s.pos+" وهو "+s.player.pos;}).join("، ")+". الكيمياء والقوة تنقص، فكّر في بديل طبيعي.");
+  var gk=S.filter(function(s){return s.pos==="GK";})[0];
+  if(gk&&gk.player.pos!=="GK")outW.push("<b>ما عندكش حارس حقيقي:</b> زد GK لفريقك، هذا أهم مركز ناقصك.");
+  else if(gk&&gk.player.ovr>=108)outS.push("<b>حارس ينقذك:</b> "+esc(gk.player.name)+" بـOVR "+gk.player.ovr+" يعطيك أمان ورا الدفاع.");
+  if(result.benchPool.length>=5)outS.push("<b>دكة قوية:</b> عندك "+result.benchPool.length+" بديل، تبدّل الماتش في الشوط الثاني.");
+  else if(result.benchPool.length<3)outW.push("<b>دكة ضعيفة:</b> زد بدلاء، خاصة أجنحة ووسط سريعين للشوط الثاني.");
+  if(!outS.length)outS.push("<b>فريق متوازن:</b> ما كاش نقطة قوة خارقة، بصح ما كاش ثغرة كبيرة تاني.");
+  if(!outW.length)outW.push("<b>ما كاش ضعف واضح:</b> التشكيلة متوازنة. ركّز على تنفيذ التعليمات برك.");
+  return{S:outS,W:outW};
+}
+function fcSubs(result){
+  var usedIds={},usedNames={};
+  result.slots.forEach(function(s){if(s.player){usedIds[s.player.id]=1;usedNames[s.player.name.toLowerCase()]=1;}});
+  var seen={},order={"الحراسة":0,"الدفاع":1,"الوسط":2,"الهجوم":3};
+  return fcState.players.filter(function(p){
+      var k=p.name.toLowerCase();
+      if(usedIds[p.id]||usedNames[k]||seen[k])return false;
+      seen[k]=1;return true;
+    }).map(function(p){
+      var best=null;
+      result.slots.forEach(function(s){var sc=fcSlotScore(p,s.pos,null);if(!best||sc>best.sc)best={sc:sc,pos:s.pos};});
+      return{p:p,cover:best?best.pos:p.pos,sc:best?best.sc:p.ovr};
+    }).sort(function(a,b){
+      var la=order[FC_GROUP[a.p.pos]],lb=order[FC_GROUP[b.p.pos]];
+      if(la!==lb)return la-lb;
+      return b.sc-a.sc||b.p.ovr-a.p.ovr;
+    });
+}
+function fcAnalyze(){
+  var status=$("fc-analyze-status");
+  if(fcState.players.length<11){
+    status.className="status show err";
+    status.innerHTML="عندك "+fcState.players.length+" لاعب FC مسجل، لازمك على الأقل 11. مازال خاصك "+(11-fcState.players.length)+" — زيدّهم بالتصاور، بكتابة الأسماء كاملين مرة وحدة، باليد، ولا من قائمة النجوم. التحليل ما يحطّش لاعب ما عندكش."+
+      '<br><button class="btn btn-blue btn-sm" type="button" id="fc-analyze-to-squad">روح زيد اللاعبين الناقصين</button>';
+    var b=$("fc-analyze-to-squad");if(b)b.addEventListener("click",function(){showFcTab("squad");});
+    $("fc-results").innerHTML="";return;
+  }
+  var seen={};
+  fcState.players=fcState.players.filter(function(p){
+    var k=p.name.toLowerCase();if(seen[k])return false;seen[k]=1;return true;
+  });
+  fcRefresh();
+  status.className="status";status.textContent="";
+  var results=Object.keys(FC_FORMATIONS).map(fcAssign).sort(function(a,b){return b.total-a.total;});
+  fcState.sig=fcSignature();
+  fcState.last={results:results,current:0};
+  fcState.selected=null;
+  fcRenderResult();
+  $("fc-copy-btn").style.display="";
+}
+$("fc-analyze-btn").addEventListener("click",fcAnalyze);
+function fcArrows(result){
+  if(!fcState.showArrows)return"";
+  var defs='<defs><marker id="fcah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2ee6a8"/></marker></defs>';
+  var paths=result.slots.map(function(s){
+    var m=fcMovement(s),x1=s.x,y1=s.y*1.4,x2=clamp(s.x+m.dx,4,96),y2=clamp((s.y+m.dy)*1.4,4,136);
+    if(Math.abs(m.dy)<4&&Math.abs(m.dx)<3)return '<circle cx="'+x1+'" cy="'+y1+'" r="6.5" fill="none" stroke="rgba(46,230,168,.9)" stroke-width="1" stroke-dasharray="2.4 2"/>';
+    var mx=(x1+x2)/2+(m.dx?0:(s.x<50?-3:3)),my=(y1+y2)/2;
+    return '<path d="M'+x1+','+y1+' Q'+mx+','+my+' '+x2+','+y2+'" fill="none" stroke="#2ee6a8" stroke-width="1.5" stroke-linecap="round" marker-end="url(#fcah)" opacity=".95"/>';
+  }).join("");
+  return '<svg class="arrows" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">'+defs+paths+"</svg>";
+}
+function fcRenderResult(){
+  var A=fcState.last;if(!A)return;
+  var result=A.results[A.current];
+  var alts=A.results.slice(0,4).map(function(r,i){return{r:r,i:i};});
+  if(!alts.some(function(a){return a.i===A.current;}))alts.unshift({r:result,i:A.current});
+  var teamOvr=Math.round(avg(result.slots.map(function(s){return s.player.ovr;})));
+  var score=Math.round(clamp(result.total,40,130));
+  var html="";
+  html+='<div class="verdict"><div class="verdict-grid"><div>'+
+    '<div style="font-weight:900;color:#9fc0dd">أفضل تشكيلة FC لفريقك</div>'+
+    '<div class="form-big" style="color:#2ee6a8">'+esc(result.formation)+'</div>'+
+    '<div style="margin-top:8px">OVR الفريق: <b>'+teamOvr+'</b> · الكيمياء: <b>'+result.chem.total+'/33</b> · '+result.natural+' من 11 في مراكزهم الطبيعية</div>'+
+    '<div style="color:#9fc0dd;font-weight:700;margin-top:3px">الكيمياء تتحسب من الروابط: نفس الدوري، نفس البلد، نفس النادي — واللاعب في مركزو الطبيعي.</div>'+
+    '</div><div class="score-ring" style="--p:'+Math.round(result.chem.total/33*100)+';background:conic-gradient(#2ee6a8 calc(var(--p)*1%),rgba(255,255,255,.15) 0)"><div><b>'+result.chem.total+'</b><small>كيمياء / 33</small></div></div></div>'+
+    '<p>جرّبنا '+Object.keys(FC_FORMATIONS).length+' خطط FC بلاعبينك برك، وهذي عطات أعلى توازن بين OVR، المراكز الطبيعية والكيمياء (نقطة التشكيلة '+score+'). الرقم الصغير بجنب كل لاعب هو كيمياءه من 3. اضغط على أي لاعب في الملعب تشوف دورو وتحركو.</p>'+
+    '<div class="alt-row">'+alts.map(function(a){
+      return '<button type="button" class="alt-btn'+(a.i===A.current?" on":"")+'" data-fc-alt="'+a.i+'">'+esc(a.r.formation)+" · كيمياء "+a.r.chem.total+"</button>";
+    }).join("")+"</div></div>";
+
+  html+='<div class="card"><h2>التشكيلة في الملعب</h2><p class="sub">الأسهم الخضراء هي تحرك كل لاعب كي تكون الكرة عندكم. الدائرة المتقطعة معناها يبقى في بلاصتو. اضغط على لاعب للتفاصيل.</p>'+
+    '<div class="pitch-wrap"><div class="pitch-tools">'+
+    '<button type="button" class="toggle" id="fc-toggle-arrows" aria-pressed="'+fcState.showArrows+'">أسهم التحرك</button>'+
+    '</div><div class="pitch" id="fc-pitch">'+pitchLines()+fcArrows(result)+
+    result.slots.map(function(s,i){
+      return '<button type="button" class="chip'+(s.pos==="GK"?" gk":"")+(fcState.selected===i?" sel":"")+'" data-fc-slot="'+i+'" style="left:'+s.x+'%;top:'+s.y+'%" aria-label="'+esc(s.player.name)+" "+s.pos+'">'+
+        '<span class="chem-badge chem-'+s.chem+'">'+s.chem+'</span>'+
+        '<span class="dot">'+s.player.ovr+'</span><span class="cname">'+esc(surname(s.player.name))+'<span class="cpos">'+s.pos+"</span></span></button>";
+    }).join("")+"</div></div><div id=\"fc-player-detail\"></div></div>";
+
+  var subs=fcSubs(result);
+  html+='<div class="card"><h2>البدلاء — الدكة ('+subs.length+')</h2><p class="sub">هذو كاملين لاعبينك في FC لي ما دخلوش في الـ11، مرتبين حارس ثم دفاع ثم وسط ثم هجوم. حتى لاعب من قائمة النجوم ما يدخل هنا حتى تزيدّو نتا. بدّل في الدقيقة 60–70 خاصة الأجنحة السريعة.'+(subs.length>12?' دكة الماتش 12 برك: أول 12 هوما دكة الماتش والباقي زيادة عندك.':"")+'</p>'+
+    (subs.length?'<div class="subs">'+subs.map(function(x,i){
+      return '<div class="sub-item"><span class="rat '+fcRatClass(x.p.ovr)+'">'+x.p.ovr+'</span><span><span class="nm">'+(i+1)+'. '+esc(x.p.name)+'</span><small><span class="poschip">'+x.p.pos+'</span> <span dir="ltr">'+esc(x.p.club||"—")+'</span> · يدخل يغطي '+x.cover+" ("+FC_POS_AR[x.cover]+')</small></span><button type="button" class="del-sub" data-fc-del-sub="'+x.p.id+'">احذف</button></div>';
+    }).join("")+"</div>":'<div class="empty">الدكة فارغة: عندك '+fcState.players.length+' لاعب برك وهم الأساسيين. زد بدلاء من قسم اللاعبين وعاود حلّل، يبانوا هنا كاملين.</div>')+"</div>";
+
+  html+='<div class="card"><h2>روابط الكيمياء</h2><p class="sub">كل رابط بين جيران في الملعب: أخضر = زوج حوايج مشتركة ولا أكثر، أصفر = حاجة وحدة، أحمر = حتى حاجة. الروابط الحمراء هي وين تخسر الكيمياء.</p>'+
+    '<div class="kv-list two">'+result.chem.links.map(function(l){
+      var a=result.slots[l.a].player,b=result.slots[l.b].player;
+      return '<div class="link-row"><span class="link-dot '+l.strength+'"></span><span><span class="who">'+esc(surname(a.name))+" ↔ "+esc(surname(b.name))+'</span><br><small>'+(l.shared.length?esc(l.shared.join(" · ")):"ما كاش حاجة مشتركة — الدوري والبلد والنادي مختلفين")+"</small></span></div>";
+    }).join("")+"</div></div>";
+
+  html+='<div class="card"><h2>تعليمات اللاعبين (Instructions)</h2><p class="sub">حطّهم في اللعبة من تشكيلتك ← كل لاعب ← Instructions. محسوبين على طاقات لاعبينك وWork Rates تاعهم.</p>'+
+    '<div class="kv-list two">'+fcInstructions(result).map(function(x){
+      return '<div class="kv"><span class="tag '+x.cls+'">'+esc(x.tag)+'</span><div><span class="who">'+esc(x.who)+"</span> — "+x.text+"</div></div>";
+    }).join("")+"</div></div>";
+
+  html+='<div class="card"><h2>التكتيك (Tactics)</h2><p class="sub">انسخ القيم هذي في Tactics تاع تشكيلتك في FC موبايل، وكل قيمة عندها سببها من فريقك.</p>'+
+    '<div class="kv-list two">'+fcTactics(result).map(function(t){
+      return '<div class="slider-row"><b>'+esc(t[0])+'</b><span class="val" dir="ltr">'+esc(String(t[1]))+"</span>"+
+        (t[2]!=null?'<span class="slider-track"><i style="width:'+clamp(t[2],0,100)+'%"></i></span>':"")+
+        "<small>"+t[3]+"</small></div>";
+    }).join("")+"</div></div>";
+
+  var sw=fcSW(result);
+  html+='<div class="card"><h2>نقاط القوة والضعف</h2><div class="sw">'+
+    '<div><h3 style="color:var(--lime)">واش راك قوي فيه</h3><ul>'+sw.S.map(function(x){return"<li>"+x+"</li>";}).join("")+"</ul></div>"+
+    '<div><h3 style="color:var(--red)">واش لازم تحذر منو</h3><ul>'+sw.W.map(function(x){return"<li>"+x+"</li>";}).join("")+"</ul></div>"+
+    "</div></div>";
+
+  html+='<div class="card"><h2>كل لاعب وخدمتو</h2><p class="sub">المركز، الكيمياء، الدور والتحرك المطلوب من كل واحد في الخطة هذي.</p>'+
+    '<div class="kv-list">'+result.slots.slice().reverse().map(function(s){
+      var m=fcMovement(s);
+      return '<div class="kv"><span class="tag '+(s.pos==="GK"?"green":"")+'">'+s.pos+'</span><div><span class="who">'+esc(s.player.name)+'</span> ('+s.player.ovr+' · كيمياء '+s.chem+'/3) — <b>'+m.role+'.</b> '+m.move+"</div></div>";
+    }).join("")+"</div></div>";
+
+  $("fc-results").innerHTML=html;
+  document.querySelectorAll("[data-fc-alt]").forEach(function(b){b.addEventListener("click",function(){
+    A.current=+b.dataset.fcAlt;fcState.selected=null;fcRenderResult();
+    $("fc-results").scrollIntoView({behavior:"smooth"});
+  });});
+  document.querySelectorAll("[data-fc-slot]").forEach(function(b){b.addEventListener("click",function(){
+    fcState.selected=+b.dataset.fcSlot;fcRenderResult();
+    var d=$("fc-player-detail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });});
+  var tg=$("fc-toggle-arrows");
+  if(tg)tg.addEventListener("click",function(){fcState.showArrows=!fcState.showArrows;fcRenderResult();});
+  document.querySelectorAll("[data-fc-del-sub]").forEach(function(b){b.addEventListener("click",function(){
+    var gone=fcState.players.filter(function(p){return p.id==b.dataset.fcDelSub;})[0];
+    fcState.players=fcState.players.filter(function(p){return p.id!=b.dataset.fcDelSub;});
+    fcRefresh();
+    toast("تحذف "+(gone?gone.name:"اللاعب")+" من فريق FC ومن الدكة");
+    if(fcState.players.length>=11)fcAnalyze();
+  });});
+  fcRenderDetail();
+}
+function fcRenderDetail(){
+  var box=$("fc-player-detail");if(!box)return;
+  var A=fcState.last;
+  if(!A||fcState.selected==null){box.innerHTML="";return;}
+  var s=A.results[A.current].slots[fcState.selected];if(!s){box.innerHTML="";return;}
+  var p=s.player,m=fcMovement(s),natural=p.pos===s.pos;
+  box.innerHTML='<div class="detail"><h3><span dir="ltr">'+esc(p.name)+'</span> · OVR '+p.ovr+'</h3>'+
+    '<div class="role">'+s.pos+" — "+m.role+' · كيمياء '+s.chem+'/3 · مهارة '+p.skill+'★ · قدم ضعيفة '+p.weak+'★ · WR <span dir="ltr">'+esc(p.wrAtk)+'/'+esc(p.wrDef)+'</span></div>'+
+    '<p><b>النادي والدوري والبلد:</b> <span dir="ltr">'+esc(p.club||"—")+" · "+esc(p.league||"—")+" · "+esc(p.nation||"—")+"</span></p>"+
+    "<p><b>كيفاش يتحرك:</b> "+m.move+"</p>"+
+    "<p><b>علاش اخترناه هنا:</b> "+(natural?"هذا مركز الطبيعي، وطاقاتو وروابط الكيمياء تاعو مناسبين للدور هذا.":"مركزو الطبيعي "+p.pos+"، بصح هو أفضل خيار عندك في "+s.pos+" — الكيمياء تنقص برا المركز، فكّر في بديل طبيعي.")+"</p>"+
+    '<div class="bars">'+FC_STATS.map(function(st){
+      return '<div class="bar-row"><span>'+st[1]+'</span><span class="bar"><i style="width:'+clamp(p[st[0]],0,100)+'%"></i></span><b>'+p[st[0]]+"</b></div>";
+    }).join("")+"</div></div>";
+}
+$("fc-copy-btn").addEventListener("click",function(){
+  var A=fcState.last;if(!A)return;
+  var r=A.results[A.current];
+  var teamOvr=Math.round(avg(r.slots.map(function(s){return s.player.ovr;})));
+  var lines=["تشكيلتي في FC موبايل: "+r.formation+" — OVR الفريق "+teamOvr+" — الكيمياء "+r.chem.total+"/33",""];
+  r.slots.slice().reverse().forEach(function(s){lines.push(s.pos+": "+s.player.name+" ("+s.player.ovr+" · كيمياء "+s.chem+"/3) — "+fcMovement(s).role);});
+  var subs=fcSubs(r);
+  lines.push("","البدلاء ("+subs.length+"):");
+  if(subs.length)subs.forEach(function(x,i){lines.push((i+1)+". "+x.p.pos+": "+x.p.name+" ("+x.p.ovr+") — يغطي "+x.cover);});
+  else lines.push("- ما كاش بدلاء");
+  lines.push("","تعليمات اللاعبين:");
+  fcInstructions(r).forEach(function(x){lines.push("- "+x.tag+": "+x.who);});
+  lines.push("","التكتيك:");
+  fcTactics(r).forEach(function(t){lines.push("- "+t[0]+": "+t[1]);});
+  var text=lines.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("تنسخ ملخص تشكيلة FC");},function(){toast("ما قدرناش ننسخوا، جرّب مرة أخرى");});
+  }else toast("النسخ ما يخدمش في المتصفح هذا");
+});
+/* ---- mode switch PES / FC ---- */
+window.__mode="pes";
+var HERO_TEXT={
+ pes:{badge:"eFootball · PES",title:'تشكيلة بيس <span class="hl">الذكية</span>',
+  lead:"فريقك الحالي محمّل جاهز: 11 لاعب (من Vózinha حتى Forlán) والمدرب Antonio Conte، بقوتهم ومراكزهم كما في تصاورك. اضغط «حلّل فريقي» يخرجلك أفضل تشكيلة: كل لاعب وين يلعب، كيفاش يتحرك، واش تحطّلو في التعليمات والتكتيك. وتقدر تزيد لاعبين آخرين بالتصاور ولا باليد. التحليل يستعمل غير اللاعبين لي عندك وزدتهم نتا — حتى لاعب آخر ما يدخل للتشكيلة ولا للدكة.",
+  s1t:"صوّر وزيد",s1s:"ارفع تصاور لاعبينك ومدربينك وزيدّهم باليد ولا من القائمة الجاهزة.",
+  s2t:"حلّل",s2s:"المحلل يقارن كل الخطط والمدربين ويختار الأقوى لفريقك.",
+  s3t:"طبّق في اللعبة",s3s:"الأسهم، التعليمات الفردية وإعدادات التكتيك جاهزين تنسخهم.",
+  my:"حلّل فريقي — أفضل تشكيلة",start:"شوف / عدّل لاعبينّي",c2:"مدرب",c3:"معدل القوة"},
+ fc:{badge:"FC Mobile · EA Sports",title:'تشكيلة FC موبايل <span class="hl">الذكية</span>',
+  lead:"نفس الفكرة على FC موبايل: زيد لاعبينك بالتصاور ولا بكتابة أسماءهم ولا باليد، والمحلل يخرجلك أفضل تشكيلة بلاعبينك برك — OVR الفريق، الكيمياء بين الجيران (نفس الدوري والبلد والنادي)، كل لاعب وين يلعب وكيفاش يتحرك، تعليمات اللاعبين وقيم التكتيك. فريق FC يبدا فارغ حتى تزيد لاعبينك نتا، وفريق بيس يبقى كما هو ما يتمسّش.",
+  s1t:"صوّر وزيد",s1s:"ارفع تصاور بطاقات لاعبينك في FC ولا اكتب أسماءهم كاملين مرة وحدة.",
+  s2t:"حلّل + كيمياء",s2s:"المحلل يقارن كل خطط FC ويحسب OVR والكيمياء والمراكز الطبيعية.",
+  s3t:"طبّق في اللعبة",s3s:"الأسهم، Instructions وقيم Tactics جاهزين تنسخهم في FC موبايل.",
+  my:"حلّل فريق FC — أفضل تشكيلة",start:"زيد / عدّل لاعبين FC",c2:"بديل",c3:"معدل OVR"}
+};
+function setMode(mode){
+  window.__mode=mode;
+  document.body.dataset.mode=mode;
+  $("mode-pes").setAttribute("aria-pressed",mode==="pes"?"true":"false");
+  $("mode-fc").setAttribute("aria-pressed",mode==="fc"?"true":"false");
+  var t=HERO_TEXT[mode];
+  $("hero-badge").textContent=t.badge;
+  $("hero-title").innerHTML=t.title;
+  $("hero-lead").textContent=t.lead;
+  $("step1-t").textContent=t.s1t;$("step1-s").textContent=t.s1s;
+  $("step2-t").textContent=t.s2t;$("step2-s").textContent=t.s2s;
+  $("step3-t").textContent=t.s3t;$("step3-s").textContent=t.s3s;
+  $("hero-my").textContent=t.my;$("hero-start").textContent=t.start;
+  $("count-managers-label").textContent=t.c2;$("count-avg-label").textContent=t.c3;
+  $("pes-tabs").style.display=mode==="pes"?"":"none";
+  $("pes-main").style.display=mode==="pes"?"":"none";
+  $("fc-tabs").style.display=mode==="fc"?"":"none";
+  $("fc-main").style.display=mode==="fc"?"":"none";
+  if(mode==="fc"){updateFcCounters();fcRenderDb();fcRenderMy();}
+  else updateCounters();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("mode-pes").addEventListener("click",function(){setMode("pes");toast("وضع بيس — فريقك وكونتي كما هوما");});
+$("mode-fc").addEventListener("click",function(){setMode("fc");toast("وضع FC موبايل — زيد لاعبينك وحلّل");});
+fcRefresh();
 /* init: فريق صاحب الموقع يتحمّل وحدو باش التحليل يخدم مباشرة */
 loadMySquad();
 </script>
