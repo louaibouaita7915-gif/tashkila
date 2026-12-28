@@ -226,7 +226,7 @@ textarea.bulk:focus{outline:2px solid var(--blue2);outline-offset:1px}
   <div class="wrap hero-in">
     <span class="badge"><i></i> eFootball · PES</span>
     <h1>تشكيلة بيس <span class="hl">الذكية</span></h1>
-    <p class="lead">فريقك الحالي محمّل جاهز: 11 لاعب (من Vózinha حتى Forlán) والمدرب Antonio Conte، بقوتهم ومراكزهم كما في تصاورك. اضغط «حلّل فريقي» يخرجلك أفضل تشكيلة: كل لاعب وين يلعب، كيفاش يتحرك، واش تحطّلو في التعليمات والتكتيك. وتقدر تزيد لاعبين آخرين بالتصاور ولا باليد.</p>
+    <p class="lead">فريقك الحالي محمّل جاهز: 11 لاعب (من Vózinha حتى Forlán) والمدرب Antonio Conte، بقوتهم ومراكزهم كما في تصاورك. اضغط «حلّل فريقي» يخرجلك أفضل تشكيلة: كل لاعب وين يلعب، كيفاش يتحرك، واش تحطّلو في التعليمات والتكتيك. وتقدر تزيد لاعبين آخرين بالتصاور ولا باليد. التحليل يستعمل غير اللاعبين لي عندك وزدتهم نتا — حتى لاعب آخر ما يدخل للتشكيلة ولا للدكة.</p>
     <div class="steps">
       <div class="step"><b><span>1</span> صوّر وزيد</b><small>ارفع تصاور لاعبينك ومدربينك وزيدّهم باليد ولا من القائمة الجاهزة.</small></div>
       <div class="step"><b><span>2</span> حلّل</b><small>المحلل يقارن كل الخطط والمدربين ويختار الأقوى لفريقك.</small></div>
@@ -235,7 +235,6 @@ textarea.bulk:focus{outline:2px solid var(--blue2);outline-offset:1px}
     <div class="hero-actions">
       <button class="btn btn-gold" id="hero-my" type="button">حلّل فريقي — أفضل تشكيلة</button>
       <button class="btn btn-ghost" id="hero-start" type="button">شوف / عدّل لاعبينّي</button>
-      <button class="btn btn-ghost" id="hero-sample" type="button">جرّب بتشكيلة مثال</button>
       <div class="counters">
         <div class="counter"><b id="count-players">0</b><small>لاعب</small></div>
         <div class="counter"><b id="count-managers">0</b><small>مدرب</small></div>
@@ -302,8 +301,8 @@ textarea.bulk:focus{outline:2px solid var(--blue2);outline-offset:1px}
     </div>
 
     <div class="card">
-      <h2>لاعبين معروفين — اختار بسرعة</h2>
-      <p class="sub">اضغط على اللاعب يزيد لفريقك مباشرة. الطاقات تقريبية، عدّلها بعد ما تزيدّو باش تولي كما بطاقتك بالضبط.</p>
+      <h2>قائمة لاعبين للاختيار — ماشي فريقك</h2>
+      <p class="sub">هذو غير قائمة تختار منها: حتى واحد فيهم ما راهو في فريقك ولا في التحليل، حتى تضغط «+ زيد» بنفسك على لاعب عندك بالصح. الطاقات تقريبية، عدّلها بعد ما تزيدّو باش تولي كما بطاقتك بالضبط.</p>
       <div class="searchbox">
         <input id="db-search" type="search" placeholder="حوّس على لاعب… مثال: Mahrez" aria-label="بحث في اللاعبين المعروفين">
         <select id="db-pos" aria-label="تصفية حسب المركز"></select>
@@ -365,8 +364,8 @@ textarea.bulk:focus{outline:2px solid var(--blue2);outline-offset:1px}
       <div id="my-managers"></div>
     </div>
     <div class="card">
-      <h2>مدربين معروفين</h2>
-      <p class="sub">اضغط على المدرب يزيد لقائمتك. إذا ما زدت حتى مدرب، المحلل يقترحلك الأنسب من هذو.</p>
+      <h2>قائمة مدربين للاختيار — ماشي مدربينك</h2>
+      <p class="sub">حتى واحد فيهم ما يتحسب مدربك حتى تضغط «+ زيد» بنفسك. مدربك الحالي هو Antonio Conte.</p>
       <div class="db-list" id="mgr-db-list" style="max-height:640px"></div>
     </div>
   </div>
@@ -670,8 +669,8 @@ function renderMyPlayers(){
   var q=$("my-search").value.trim().toLowerCase(),pos=$("my-pos").value;
   var list=state.players.filter(function(p){return(!pos||p.pos===pos)&&(!q||p.name.toLowerCase().indexOf(q)>-1);});
   if(!state.players.length){
-    $("my-players").innerHTML='<div class="empty">مازال ما زدت حتى لاعب.<br>ارفع تصاور لاعبينك، زيدّهم باليد، ولا اختار من القائمة الجاهزة الفوق.<br><button class="btn btn-soft btn-sm" type="button" id="empty-sample" style="margin-top:10px">ولا جرّب بتشكيلة مثال</button></div>';
-    var b=$("empty-sample");if(b)b.addEventListener("click",loadSample);
+    $("my-players").innerHTML='<div class="empty">مازال ما زدت حتى لاعب.<br>ارفع تصاور لاعبينك، زيدّهم باليد، ولا اختار من القائمة الجاهزة الفوق.<br><button class="btn btn-soft btn-sm" type="button" id="empty-my" style="margin-top:10px">حمّل فريقي (11 + كونتي)</button></div>';
+    var b=$("empty-my");if(b)b.addEventListener("click",function(){loadMySquad(true);toast("تحمّل فريقك بالضبط: 11 لاعب وكونتي");});
     return;
   }
   if(!list.length){$("my-players").innerHTML='<div class="empty">ما كاش لاعب يطابق البحث.</div>';return;}
@@ -693,7 +692,7 @@ function renderMyManagers(){
   if(!state.managers.length){$("my-managers").innerHTML='<div class="empty">مازال ما زدت حتى مدرب. زيد مدربينك ولا اختار من القائمة.</div>';return;}
   $("my-managers").innerHTML='<div class="players" style="grid-template-columns:1fr">'+state.managers.map(function(m){
     return '<div class="pcard"><span class="rat '+ratClass(m.proficiency)+'">'+m.proficiency+'</span><div class="body">'+
-      '<div class="nm">'+esc(m.name)+'</div><div class="meta"><span class="poschip">'+m.formation+'</span> '+esc(MGR_STYLE_AR[m.style])+(m.profs?'<br>'+esc(profsText(m)):"")+'</div></div>'+
+      '<div class="nm">'+esc(m.name)+'</div><div class="meta"><span class="poschip">'+esc(m.formation)+'</span> '+esc(MGR_STYLE_AR[m.style])+(m.profs?'<br>'+esc(profsText(m)):"")+'</div></div>'+
       '<div class="icon-btns"><button type="button" data-edit-m="'+m.id+'">عدّل</button><button type="button" class="del" data-del-m="'+m.id+'">احذف</button></div></div>';
   }).join("")+"</div>";
   document.querySelectorAll("[data-del-m]").forEach(function(b){b.addEventListener("click",function(){
@@ -1136,7 +1135,9 @@ $("import-input").addEventListener("change",function(){
 
 /* ================= فريقي ================= */
 var MY_SQUAD=["Vózinha","A. Costacurta","Sol Campbell","Fabio Cannavaro","Andrew Robertson","Frank Rijkaard","Orkun Kökçü","Wesley Sneijder","Eden Hazard","Luis Suárez","Diego Forlán"];
-function loadMySquad(){
+function loadMySquad(reset){
+  /* reset: يرجّع الفريق بالضبط للـ11 تاع صاحب الموقع + كونتي، بلا حتى لاعب آخر */
+  if(reset){state.players=[];state.managers=[];state.lastAnalysis=null;$("results").innerHTML="";$("copy-btn").style.display="none";}
   var added=0;
   MY_SQUAD.forEach(function(n){
     if(!hasPlayer(n)){var a=DB_PLAYERS.filter(function(x){return x[0]===n;})[0];if(a){state.players.push(dbPlayerToObj(a));added++;}}
@@ -1149,8 +1150,8 @@ function loadMySquad(){
   return added;
 }
 $("my-squad-btn").addEventListener("click",function(){
-  var added=loadMySquad();
-  toast(added?"تحمّل فريقك: "+state.players.length+" لاعب وكونتي":"فريقك راهو محمّل من قبل: "+state.players.length+" لاعب");
+  loadMySquad(true);
+  toast("تحمّل فريقك بالضبط: "+state.players.length+" لاعب وكونتي — بلا حتى لاعب آخر");
 });
 $("clear-btn").addEventListener("click",function(){
   state.players=[];state.managers=[];state.lastAnalysis=null;$("results").innerHTML="";$("copy-btn").style.display="none";
@@ -1160,17 +1161,7 @@ $("clear-btn").addEventListener("click",function(){
 $("hero-my").addEventListener("click",function(){
   loadMySquad();showTab("analysis");analyze();
 });
-/* ================= sample ================= */
-function loadSample(){
-  state.players=[];state.managers=[];
-  var names=["Thibaut Courtois","Achraf Hakimi","Virgil van Dijk","William Saliba","Theo Hernández","Rodri","Jude Bellingham","Pedri","Riyad Mahrez","Erling Haaland","Vinícius Júnior","Mohamed Salah","Kylian Mbappé","Ismaël Bennacer","Alphonso Davies","Antonio Rüdiger","Cole Palmer","Mohamed Amoura"];
-  names.forEach(function(n){if(!hasPlayer(n)){var a=DB_PLAYERS.filter(function(x){return x[0]===n;})[0];if(a)state.players.push(dbPlayerToObj(a));}});
-  ["Xabi Alonso","Pep Guardiola","Jürgen Klopp"].forEach(function(n){if(!hasManager(n)){var a=DB_MANAGERS.filter(function(x){return x[0]===n;})[0];if(a)state.managers.push(dbManagerToObj(a));}});
-  refreshSquad();refreshManagers();
-  showTab("analysis");analyze();
-  toast("هذي تشكيلة مثال — بدّلها بلاعبينك الحقيقيين");
-}
-$("hero-sample").addEventListener("click",loadSample);
+/* ما كاش تشكيلة مثال: التحليل يخدم غير باللاعبين لي زدتهم نتا */
 /* ================= analysis engine ================= */
 var COMPAT={
  GK:{},CB:{LB:6,RB:6,DMF:8,LWB:8,RWB:8},
@@ -1236,7 +1227,7 @@ function assignXI(formation,mgrStyle){
   return{formation:formation,slots:slots,total:total,natural:natural,benchPool:pool};
 }
 function evaluateAll(){
-  var base=state.managers.length?state.managers:DB_MANAGERS.map(dbManagerToObj);
+  var base=state.managers; /* غير المدربين لي زدتهم نتا، حتى مدرب آخر ما يدخل */
   /* مدرب عندو إتقان لكل أسلوب (كما كونتي) يتجرّب بكل أسلوب وبنقطتو الحقيقية */
   var managers=[];
   base.forEach(function(m){
@@ -1419,6 +1410,14 @@ function analyze(){
       '<br><button class="btn btn-blue btn-sm" type="button" id="analyze-to-squad">روح زيد اللاعبين الناقصين</button>';
     var goBtn=$("analyze-to-squad");
     if(goBtn)goBtn.addEventListener("click",function(){showTab("squad");});
+    $("results").innerHTML="";return;
+  }
+  if(!state.managers.length){
+    status.className="status show err";
+    status.innerHTML="ما عندك حتى مدرب مسجل، والتحليل ما يحطّش مدرب ما عندكش. زيد مدربك من قسم المدربين، ولا اضغط «حمّل فريقي» في قسم اللاعبين يرجعلك كونتي مع الـ11 تاعك."+
+      '<br><button class="btn btn-blue btn-sm" type="button" id="analyze-to-managers">روح زيد المدرب</button>';
+    var mgrBtn=$("analyze-to-managers");
+    if(mgrBtn)mgrBtn.addEventListener("click",function(){showTab("managers");});
     $("results").innerHTML="";return;
   }
   status.className="status";status.textContent="";
