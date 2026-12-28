@@ -198,6 +198,7 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sub-item{display:flex;align-items:center;gap:11px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
 .sub-item .nm{font-weight:900;direction:ltr;text-align:right}
 .sub-item small{color:var(--muted);font-weight:700;display:block;line-height:1.5}
+.sub-item .del-sub{margin-inline-start:auto;flex:0 0 auto;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--red);font-weight:900;font-size:.85rem}
 .sw{display:grid;gap:16px}
 @media(min-width:760px){.sw{grid-template-columns:1fr 1fr}}
 .sw ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
@@ -552,7 +553,7 @@ var FORMATIONS={
 "3-2-4-1":[["GK",50,93],["CB",24,78],["CB",50,81],["CB",76,78],["DMF",36,60],["DMF",64,60],["LMF",12,40],["AMF",37,38],["AMF",63,38],["RMF",88,40],["CF",50,15]]
 };
 /* ================= state ================= */
-var state={players:[],managers:[],shots:[],editingPlayer:null,editingManager:null,lastAnalysis:null,selectedSlot:null,showArrows:true};
+var state={players:[],managers:[],shots:[],editingPlayer:null,editingManager:null,lastAnalysis:null,selectedSlot:null,showArrows:true,analysisSig:null};
 var uid=1;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -702,8 +703,18 @@ function renderMyManagers(){
     var m=state.managers.filter(function(x){return x.id==b.dataset.editM;})[0];if(m)startEditManager(m);
   });});
 }
-function refreshSquad(){updateCounters();renderDb();renderMyPlayers();}
-function refreshManagers(){updateCounters();renderMgrDb();renderMyManagers();}
+function squadSignature(){
+  return state.players.map(function(p){return p.id+":"+p.name+":"+p.pos+":"+p.rating;}).join("|")+"#"+
+    state.managers.map(function(m){return m.id+":"+m.name+":"+m.style+":"+m.proficiency;}).join("|");
+}
+function invalidateStaleAnalysis(){
+  if(!state.lastAnalysis||state.analysisSig===squadSignature())return;
+  state.lastAnalysis=null;state.analysisSig=null;state.selectedSlot=null;
+  $("results").innerHTML="";$("copy-btn").style.display="none";
+  setStatus("analyze-status","تبدّل فريقك (تزاد ولا تحذف لاعب) — اضغط «حلّل» باش تخرج التشكيلة والدكة باللاعبين لي عندك دابا برك.","info");
+}
+function refreshSquad(){updateCounters();renderDb();renderMyPlayers();invalidateStaleAnalysis();}
+function refreshManagers(){updateCounters();renderMgrDb();renderMyManagers();invalidateStaleAnalysis();}
 $("db-search").addEventListener("input",renderDb);
 $("db-pos").addEventListener("change",renderDb);
 $("my-search").addEventListener("input",renderMyPlayers);
@@ -721,6 +732,7 @@ $("player-form").addEventListener("submit",function(e){
   var data=readPlayerForm();if(!data.name)return;
   if(state.editingPlayer){
     var p=state.players.filter(function(x){return x.id===state.editingPlayer;})[0];
+    if(p&&state.players.some(function(x){return x.id!==p.id&&x.name.toLowerCase()===data.name.toLowerCase();})){toast("كاين لاعب آخر بهذا الاسم في فريقك");return;}
     if(p)Object.assign(p,data);
     stopEditPlayer();toast("تعدّل "+data.name);
   }else{
@@ -1127,8 +1139,31 @@ $("import-input").addEventListener("change",function(){
   f.text().then(function(t){
     var d=JSON.parse(t);
     if(!Array.isArray(d.players))throw new Error("bad");
-    state.players=d.players.map(function(p){p.id=uid++;return p;});
-    state.managers=(d.managers||[]).map(function(m){m.id=uid++;return m;});
+    var seenP={};
+    state.players=d.players.filter(function(p){
+      if(!p||typeof p.name!=="string"||!p.name.trim())return false;
+      var key=p.name.trim().toLowerCase();
+      if(seenP[key])return false;seenP[key]=1;return true;
+    }).map(function(p){
+      var pos=POSITIONS.indexOf(p.pos)>-1?p.pos:"CMF";
+      var out={id:uid++,name:p.name.trim(),pos:pos,rating:clamp(+p.rating||75,40,110),
+        playstyle:PLAYSTYLES.indexOf(p.playstyle)>-1?p.playstyle:(DEFAULT_STYLE[pos]||"بدون أسلوب"),
+        form:clamp(+p.form||0,-2,2)};
+      STATS.forEach(function(st){out[st[0]]=clamp(+p[st[0]]||70,40,99);});
+      return out;
+    });
+    var seenM={};
+    state.managers=(Array.isArray(d.managers)?d.managers:[]).filter(function(m){
+      if(!m||typeof m.name!=="string"||!m.name.trim())return false;
+      var key=m.name.trim().toLowerCase();
+      if(seenM[key])return false;seenM[key]=1;return true;
+    }).map(function(m){
+      return{id:uid++,name:m.name.trim(),
+        formation:FORMATIONS[m.formation]?m.formation:"4-3-3",
+        style:MGR_STYLE_AR[m.style]?m.style:"quickCounter",
+        proficiency:clamp(+m.proficiency||85,50,99),
+        profs:(m.profs&&typeof m.profs==="object")?m.profs:null};
+    });
     refreshSquad();refreshManagers();toast("استرجعت فريقك: "+state.players.length+" لاعب و"+state.managers.length+" مدرب");
   }).catch(function(){toast("الملف هذا ما هوش نسخة صحيحة من الموقع");});
 });
@@ -1137,7 +1172,7 @@ $("import-input").addEventListener("change",function(){
 var MY_SQUAD=["Vózinha","A. Costacurta","Sol Campbell","Fabio Cannavaro","Andrew Robertson","Frank Rijkaard","Orkun Kökçü","Wesley Sneijder","Eden Hazard","Luis Suárez","Diego Forlán"];
 function loadMySquad(reset){
   /* reset: يرجّع الفريق بالضبط للـ11 تاع صاحب الموقع + كونتي، بلا حتى لاعب آخر */
-  if(reset){state.players=[];state.managers=[];state.lastAnalysis=null;$("results").innerHTML="";$("copy-btn").style.display="none";}
+  if(reset){state.players=[];state.managers=[];state.lastAnalysis=null;state.analysisSig=null;$("results").innerHTML="";$("copy-btn").style.display="none";}
   var added=0;
   MY_SQUAD.forEach(function(n){
     if(!hasPlayer(n)){var a=DB_PLAYERS.filter(function(x){return x[0]===n;})[0];if(a){state.players.push(dbPlayerToObj(a));added++;}}
@@ -1154,7 +1189,7 @@ $("my-squad-btn").addEventListener("click",function(){
   toast("تحمّل فريقك بالضبط: "+state.players.length+" لاعب وكونتي — بلا حتى لاعب آخر");
 });
 $("clear-btn").addEventListener("click",function(){
-  state.players=[];state.managers=[];state.lastAnalysis=null;$("results").innerHTML="";$("copy-btn").style.display="none";
+  state.players=[];state.managers=[];state.lastAnalysis=null;state.analysisSig=null;$("results").innerHTML="";$("copy-btn").style.display="none";
   refreshSquad();refreshManagers();
   toast("تمسح الكل — ابدأ من الصفر، ولا اضغط «حمّل فريقي» ترجع فريقك");
 });
@@ -1393,13 +1428,25 @@ function strengthsWeaknesses(result){
   return{S:S,W:W};
 }
 function substitutes(result){
-  var used={};result.slots.forEach(function(s){used[s.player.id]=1;});
-  return state.players.filter(function(p){return!used[p.id];})
+  /* البدلاء = غير اللاعبين لي زدتهم نتا في فريقك وما دخلوش في الـ11.
+     حتى لاعب من قائمة الاختيار ما يدخل هنا، وما كاش حدّ لعدد البدلاء: يبانوا كاملين. */
+  var usedIds={},usedNames={};
+  result.slots.forEach(function(s){if(s.player){usedIds[s.player.id]=1;usedNames[s.player.name.toLowerCase()]=1;}});
+  var seen={},lineOrder={"الحراسة":0,"الدفاع":1,"الوسط":2,"الهجوم":3};
+  return state.players.filter(function(p){
+      var key=p.name.toLowerCase();
+      if(usedIds[p.id]||usedNames[key]||seen[key])return false;
+      seen[key]=1;return true;
+    })
     .map(function(p){
       var best=null;
       result.slots.forEach(function(s){var sc=slotScore(p,s.pos,result.manager.style);if(!best||sc>best.sc)best={sc:sc,pos:s.pos};});
-      return{p:p,cover:best.pos,sc:best.sc};
-    }).sort(function(a,b){return b.sc-a.sc;}).slice(0,7);
+      return{p:p,cover:best?best.pos:p.pos,sc:best?best.sc:p.rating};
+    }).sort(function(a,b){
+      var la=lineOrder[POS_GROUP[a.p.pos]],lb=lineOrder[POS_GROUP[b.p.pos]];
+      if(la!==lb)return la-lb;
+      return b.sc-a.sc||b.p.rating-a.p.rating;
+    });
 }
 /* ================= render analysis ================= */
 function analyze(){
@@ -1420,8 +1467,16 @@ function analyze(){
     if(mgrBtn)mgrBtn.addEventListener("click",function(){showTab("managers");});
     $("results").innerHTML="";return;
   }
+  /* نظّف أي تكرار قبل التحليل باش حتى لاعب ما يبان مرتين */
+  var seenNames={};
+  state.players=state.players.filter(function(p){
+    var key=p.name.toLowerCase();
+    if(seenNames[key])return false;seenNames[key]=1;return true;
+  });
+  updateCounters();renderDb();renderMyPlayers();
   status.className="status";status.textContent="";
   var results=evaluateAll();
+  state.analysisSig=squadSignature();
   state.lastAnalysis={results:results,current:0};
   state.selectedSlot=null;
   renderResult();
@@ -1488,10 +1543,10 @@ function renderResult(){
     }).join("")+"</div></div><div id=\"player-detail\"></div></div>";
 
   var subs=substitutes(result);
-  html+='<div class="card"><h2>البدلاء — الدكة</h2><p class="sub">مرتبين حسب واش يقدروا يغطيوا في خطتك. بدّل في الدقيقة 60–70 خاصة الأطراف والوسط.</p>'+
-    (subs.length?'<div class="subs">'+subs.map(function(x){
-      return '<div class="sub-item"><span class="rat '+ratClass(x.p.rating)+'">'+x.p.rating+'</span><span><span class="nm">'+esc(x.p.name)+'</span><small><span class="poschip">'+x.p.pos+'</span> '+esc(STYLE_AR[x.p.playstyle]||x.p.playstyle)+' · يدخل يغطي '+x.cover+" ("+POS_AR[x.cover]+")</small></span></div>";
-    }).join("")+"</div>":'<div class="empty">ما عندكش بدلاء — زد لاعبين لفريقك باش تولي عندك دكة.</div>')+"</div>";
+  html+='<div class="card"><h2>البدلاء — الدكة ('+subs.length+')</h2><p class="sub">هذو كاملين اللاعبين لي زدتهم نتا وما دخلوش في الـ11 الأساسيين، مرتبين حارس ثم دفاع ثم وسط ثم هجوم. حتى لاعب من قائمة الاختيار ما يدخل هنا. إذا شفت لاعب ما عندكش، احذفو بزر «احذف» ويروح من الدكة ومن فريقك. بدّل في الدقيقة 60–70 خاصة الأطراف والوسط.'+(subs.length>12?' دكة الماتش في اللعبة 12 برك: أول 12 هوما دكة الماتش والباقي زيادة عندك.':"")+'</p>'+
+    (subs.length?'<div class="subs">'+subs.map(function(x,i){
+      return '<div class="sub-item"><span class="rat '+ratClass(x.p.rating)+'">'+x.p.rating+'</span><span><span class="nm">'+(i+1)+'. '+esc(x.p.name)+'</span><small><span class="poschip">'+x.p.pos+'</span> '+esc(STYLE_AR[x.p.playstyle]||x.p.playstyle)+' · يدخل يغطي '+x.cover+" ("+POS_AR[x.cover]+')</small></span><button type="button" class="del-sub" data-del-sub="'+x.p.id+'">احذف</button></div>';
+    }).join("")+"</div>":'<div class="empty">الدكة فارغة: عندك '+state.players.length+' لاعب برك وهم الأساسيين. زد بدلاء من قسم اللاعبين (بالتصاور، باليد، ولا بـ«+ زيد» من القائمة) وعاود حلّل، يبانوا هنا كاملين.</div>')+"</div>";
 
   var instr=individualInstructions(result);
   html+='<div class="card"><h2>التعليمات الفردية</h2><p class="sub">حطّهم في اللعبة من: Game Plan ← Individual Instructions. هذو محسوبين على طاقات لاعبينك وأسلوب مدربك.</p>'+
@@ -1527,6 +1582,13 @@ function renderResult(){
   });});
   var tg=$("toggle-arrows");
   if(tg)tg.addEventListener("click",function(){state.showArrows=!state.showArrows;renderResult();renderDetail();});
+  document.querySelectorAll("[data-del-sub]").forEach(function(b){b.addEventListener("click",function(){
+    var gone=state.players.filter(function(p){return p.id==b.dataset.delSub;})[0];
+    state.players=state.players.filter(function(p){return p.id!=b.dataset.delSub;});
+    refreshSquad();
+    toast("تحذف "+(gone?gone.name:"اللاعب")+" من فريقك ومن الدكة");
+    if(state.players.length>=11&&state.managers.length)analyze();
+  });});
   renderDetail();
 }
 function renderDetail(){
@@ -1548,6 +1610,10 @@ $("copy-btn").addEventListener("click",function(){
   var r=A.results[A.current];
   var lines=["تشكيلتي في بيس: "+r.formation+" — المدرب: "+r.manager.name+" ("+MGR_STYLE_AR[r.manager.style]+")",""];
   r.slots.slice().reverse().forEach(function(s){lines.push(s.pos+": "+s.player.name+" ("+s.player.rating+") — "+movement(s).role);});
+  var subsCopy=substitutes(r);
+  lines.push("","البدلاء ("+subsCopy.length+"):");
+  if(subsCopy.length)subsCopy.forEach(function(x,i){lines.push((i+1)+". "+x.p.pos+": "+x.p.name+" ("+x.p.rating+") — يغطي "+x.cover);});
+  else lines.push("- ما كاش بدلاء");
   lines.push("","التعليمات الفردية:");
   individualInstructions(r).forEach(function(x){lines.push("- "+x.tag+": "+x.who);});
   lines.push("","التكتيك:");
